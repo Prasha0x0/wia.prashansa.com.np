@@ -82,7 +82,7 @@
         "repo": "https://github.com/Prasha0x0/reads.prashansa.com.np",
         "paper": "https://pustak.prashansa.com.np/paper/"
       },
-      "alt": "An open clothbound atlas on a dark wooden table. Warm and cool lights rise from its curved pages in hills shaped by the density of the Goodreads book map.",
+      "alt": "Clothbound books rise in front of blue and amber hills of light on the curved pages of an open atlas.",
       "limits": "Neither track shows a proven ranking gain over its best tuned baseline, and the Colab and Deploy button runs remain unrecorded."
     },
     {
@@ -156,11 +156,53 @@
         "three.js"
       ],
       "links": {
-        "site": "https://vin-ocr-demo.pages.dev/",
-        "repo": "https://github.com/Prasha0x0/vin-ocr-demo"
+        "site": "https://vin-ocr.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/vin-ocr-demo",
+        "lab": "https://vin-ocr.prashansa.com.np/lab/",
+        "paper": "https://vin-ocr.prashansa.com.np/paper/"
       },
       "alt": "Raking light across an invented identifier stamped into brushed metal and held by four rivets.",
       "limits": "Labels are model drafts and timings come from a Lambda stand-in because this image has never run on real AWS."
+    },
+    {
+      "slug": "asl",
+      "title": "ASL letters",
+      "tagline": "Follow a handshape through an image classifier that runs on your device.",
+      "summary": "Follow three photographed handshapes and see how a small network reads L. In the lab, try a sample crop, a file or your camera and see the real model’s responses. The project compares a random split with tests on held-out hands.",
+      "facts": [
+        {
+          "label": "Random split, saved MyArch",
+          "value": "318 of 378",
+          "source": "results/random-split.json"
+        },
+        {
+          "label": "Held-out hands, equal-hand mean",
+          "value": "78.14%",
+          "source": "results/held-hands.json"
+        },
+        {
+          "label": "Fine-tuned MyArch on owner crops",
+          "value": "46 of 51",
+          "source": "results/own-crops.json"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "ONNX Runtime",
+        "MediaPipe",
+        "Astro",
+        "three.js",
+        "WebAssembly"
+      ],
+      "links": {
+        "site": "https://asl.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/asl.prashansa.com.np",
+        "lab": "https://asl.prashansa.com.np/lab/",
+        "paper": "https://asl.prashansa.com.np/paper/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/asl.prashansa.com.np/blob/main/notebooks/asl_colab.ipynb"
+      },
+      "alt": "A photographed hand with its thumb and index finger forming the letter L, rendered as points on a dark background.",
+      "limits": "The public dataset contains five hands, and a still-image classifier cannot capture the movement of J and Z or translate a signed conversation."
     },
     {
       "slug": "gcn-cora",
