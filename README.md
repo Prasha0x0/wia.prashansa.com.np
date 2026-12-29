@@ -1,18 +1,18 @@
 # Machine learning on a light table
 
-![A stack of animation cels on a glowing light table, with a bouncing ball in pencil on the first sheet](public/og.jpg)
+![Animation cels stacked on a lit table. On top is a pencil drawing of a bouncing ball.](public/og.jpg)
 
-**[wia.prashansa.com.np](https://wia.prashansa.com.np)** shows my machine learning projects as a deck. Each project is one cel on an animator's light table. Lift the front cel, and the next one gets its ink and paint. The cel before stays beside the table in red pencil, and the cels after it lie below in blue pencil.
+I’m [Prashansa Tuladhar](https://prashansa.com.np). I participated in [WIA Nepal](https://www.wianepal.org/) in 2026. This is my own page. It’s not an official page for WIA Nepal.
 
-I am [Prashansa Tuladhar](https://prashansa.com.np). In 2026 I participated in [WIA Nepal](https://www.wianepal.org/). This is my personal page. It is not an official page of WIA Nepal.
+I’ve laid out my machine learning projects as a deck of cels on an animator’s light table at **[wia.prashansa.com.np](https://wia.prashansa.com.np)**. I put one project on each cel. Lift the front cel and the next one gets its ink and paint. The previous cel stays beside the table in red pencil. The rest sit underneath in blue pencil.
 
 ## What is in it
 
-- One slide for each project: a real picture or a short loop, three facts, the limits, and links to the site, the code and the paper.
-- The last cel is yours. Draw on it, take a new sheet, flip the sheets, and save your film as a GIF. The drawings stay in your browser.
-- An exposure sheet with all projects on one page (key `O`).
-- A bouncing ball. Each slide is one drawing of it, in the opening, in the navigation and on the exposure sheet. Pull along the navigation to riffle through the whole stack.
-- The same words and pictures without scripts, without WebGL, on a phone and on paper.
+- I gave each project a slide with a real picture or a short loop, three facts, its limits, and links to the site, the code and the paper.
+- I saved the last cel for you. Draw on it, take a new sheet, then flip through your drawings. You can save your film as a GIF. Your drawings stay in your browser.
+- Press `O` to see all the projects on one exposure sheet.
+- I drew a bouncing ball. Each slide has one drawing of it. You’ll see it in the opening, in the navigation and on the exposure sheet. Drag along the navigation to flip through the stack.
+- I kept the same words and pictures for phones, print, and browsers without scripts or WebGL.
 
 | Key | Action |
 |---|---|
@@ -22,11 +22,11 @@ I am [Prashansa Tuladhar](https://prashansa.com.np). In 2026 I participated in [
 | `P` | present, without the controls |
 | `F` | full screen |
 
-Each slide has its own address, for example `/#gcn-cora`.
+Each slide has its own link, like `/#gcn-cora`.
 
 ## Run it
 
-You need Node 26.
+You’ll need Node 26.
 
 ```sh
 npm ci
@@ -35,34 +35,34 @@ npm run build                                 # into dist
 node scripts/serve.mjs dist 4321              # http://127.0.0.1:4321
 ```
 
-`npm run verify` runs the tests, the build, the types and the link check. `npm run audit` opens the page in a browser and checks the keys, the wheel, swipes, axe, nine screen sizes, the print version and Lighthouse.
+I use `npm run verify` to run the tests, build the site, and check types and links. `npm run audit` opens the page in a browser. It checks keyboard, wheel and swipe controls, nine screen sizes and print, and runs axe and Lighthouse.
 
-`npm run build:samples` builds a test deck with 13 sample cards into `dist-samples`. Samples never go into the published deck.
+`npm run build:samples` puts a test deck with 13 sample cards in `dist-samples`. I keep those cards out of the published deck.
 
 ## Add a project
 
-1. Make a folder with the slug of the project. Put these files in it:
+1. Name a folder after the project’s slug. Put these files in it.
    - `card.json` with `slug`, `title`, `tagline` (90 characters or less), `summary` (60 words or less), `facts` (3 items with `label`, `value`, `source`), `stack`, `links`, `alt` and `limits`
    - `poster.webp`, 1600 x 1000
-   - `loop.mp4`, 960 x 600, H.264, 2 MB or less (you can leave it out)
-2. Add the slug to `src/data/order.json`. This list is the order of the deck.
-3. Run the import with the folder that holds all card folders:
+   - `loop.mp4`, 960 x 600, H.264, 2 MB or less (optional)
+2. Add the slug to `src/data/order.json`. I use this list to order the deck.
+3. Run the import with the folder that holds all the card folders.
 
    ```sh
    npm run import -- path/to/cards
    ```
 
-The import checks each field, each picture and each link. A wrong card stops it, and then it writes nothing. A project with a dead link is left out. The result is `src/data/projects.json` and `src/data/media/`.
+The import checks every field, picture and link. If a card is invalid, the import stops before writing anything. It skips projects with dead links. It writes `src/data/projects.json` and `src/data/media/`.
 
 ## How it works
 
-- `src/scene/stack.ts`, `opening.ts` and `bounce.ts` say where each cel, peg and drawing is, as pure functions with tests. `table.ts` draws the result with three.js.
-- The lens of the scene has a shift, like a view camera. The front cel fills the picture frame of the page exactly, and the stack behind it runs up and to the right.
-- The pencil lines are made from the real picture of each project, in the shader.
-- `src/lib/flipbook.ts` and `gif.ts` hold the drawings of the visitor and write the GIF, without a package and without a server.
-- The page loads three.js after the first paint. Without a graphics card it keeps its own pictures.
-- The content policy is strict. There are no inline scripts or styles, and no requests to other hosts.
+- I use pure functions in `src/scene/stack.ts`, `opening.ts` and `bounce.ts` to place each cel, peg and drawing. Tests cover them. `table.ts` draws the scene with three.js.
+- I shifted the lens like on a view camera. The front cel fits the page’s picture frame exactly. The stack behind it rises to the right.
+- The shader makes the pencil lines from each project’s real picture.
+- `src/lib/flipbook.ts` and `gif.ts` keep your drawings and write the GIF without a package or server.
+- I load three.js after the first paint. Without a graphics card, the page keeps its own pictures.
+- I use a strict content policy. The page has no inline scripts or styles and makes no requests to other hosts.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The pictures and films belong to their projects, and each project names its own licence. The fonts Newsreader and Archivo are under the SIL Open Font License.
+I share the code under the [MIT licence](LICENSE). The pictures and films belong to their projects, and each project lists its own licence. Newsreader and Archivo use the SIL Open Font License.
