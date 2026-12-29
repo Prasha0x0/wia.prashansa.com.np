@@ -1,0 +1,18 @@
+---
+// One drawing of the bouncing ball. "strip" is for the navigation, "row" is for the exposure sheet.
+import { ball } from '../scene/bounce.ts';
+interface Props { index: number; last: number; kind: 'strip' | 'row' }
+const { index, last, kind } = Astro.props;
+const b = ball(index, last);
+const r = 5;
+const round = (v: number) => Math.round(v * 100) / 100;
+const strip = kind === 'strip';
+const x = strip ? 12 : 10 + 100 * b.x;
+const y = strip ? 37 - r - 27 * b.y : 26 - r - 15 * b.y;
+const turn = `rotate(${round(-b.angle * 180 / Math.PI)} ${round(x)} ${round(y)})`;
+---
+<svg class="ball" viewBox={strip ? '0 0 24 44' : '0 0 120 32'} width={strip ? 24 : 120} height={strip ? 44 : 32} aria-hidden="true" focusable="false">
+  {!strip && <path class="ground" d="M0 26.5H120" />}
+  <ellipse cx={round(x)} cy={round(y)} rx={round(r * b.along)} ry={round(r * b.across)} transform={turn} />
+  {strip && <path class="tick" d="M12 38v5" />}
+</svg>

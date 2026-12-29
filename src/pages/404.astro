@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { lost, site } from '../data/copy.ts';
+---
+<Base title={`${lost.pageTitle}, ${site.name}`} description={lost.description} noindex>
+  <main class="lost">
+    <div class="card">
+      <h1>{lost.title}</h1>
+      <p class="summary">{lost.text}</p>
+      <ul class="links" role="list"><li><a class="btn" href="/">{lost.back}</a></li></ul>
+    </div>
+  </main>
+</Base>

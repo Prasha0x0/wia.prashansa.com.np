@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+.wrangler/
+dist/
+dist-samples/
+reports/
+.env*
+# Made by scripts/make-samples.mjs. Samples never go into src/data.
+tests/fixtures/cards/
+tests/fixtures/deck/
+tests/fixtures/order.json

@@ -1,0 +1,33 @@
+---
+// The cel of one slide. Without WebGL this is the picture itself. With WebGL the scene measures its frame and draws over it.
+import { labels } from '../data/copy.ts';
+interface Props {
+  alt: string;
+  src: string;
+  srcset?: string;
+  small: string;
+  large: string;
+  loop?: string | null;
+  title: string;
+  label: string;
+  first?: boolean;
+}
+const { alt, src, srcset, small, large, loop = null, title, label, first = false } = Astro.props;
+---
+<figure class="window" data-window data-small={small} data-large={large} data-loop={loop} data-label={label}>
+  <div class="cel">
+    <img src={src} srcset={srcset} sizes={srcset ? '(min-width: 900px) 48vw, 94vw' : undefined} alt={alt} width="1600" height="1000"
+      loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" />
+    <svg class="strip" viewBox="0 0 184 19" aria-hidden="true" focusable="false">
+      <path fill-rule="evenodd" d="M0 0H184V19H0ZM92 6A3.5 3.5 0 1 0 92 13A3.5 3.5 0 1 0 92 6ZM30 7H42A2.5 2.5 0 0 1 42 12H30A2.5 2.5 0 0 1 30 7ZM142 7H154A2.5 2.5 0 0 1 154 12H142A2.5 2.5 0 0 1 142 7Z" />
+    </svg>
+  </div>
+  {loop && (
+    <button class="tool loop-toggle js-only" type="button" data-loop-toggle hidden>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path class="stop" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z" /><path class="go" d="M4 2l9 6-9 6z" /></svg>
+      <span class="word"><span data-loop-word>{labels.pause}</span> {labels.loop}<span class="sr">{labels.loopFor}{title}</span></span>
+    </button>
+    <noscript><a class="loop-link" href={loop}>{labels.plainLoop}<span class="sr">{labels.loopFor}{title}</span></a></noscript>
+  )}
+  <slot />
+</figure>

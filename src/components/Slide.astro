@@ -1,0 +1,31 @@
+---
+import { buttons, card } from '../data/copy.ts';
+import { type Cel, sample } from '../lib/deck.ts';
+import Window from './Window.astro';
+interface Props { cel: Cel; total: number }
+const { cel, total } = Astro.props;
+const two = (v: number) => String(v).padStart(2, '0');
+const links = Object.entries(cel.links);
+---
+<article class="slide" id={cel.slug} data-slide aria-labelledby={`${cel.slug}-title`}>
+  <Window alt={cel.alt} src={cel.picture.src} srcset={cel.picture.srcset} small={cel.picture.small} large={cel.picture.large}
+    loop={cel.loop} title={cel.title} label={`${card.sceneMark} ${two(cel.rank)}  ${cel.title}`} />
+  <div class="card">
+    <p class="form"><span>{card.scene} <b>{two(cel.rank)}</b></span><span>{card.of} <b>{two(total)}</b></span>{sample && <strong class="sample">{card.sample}</strong>}</p>
+    <h2 id={`${cel.slug}-title`} tabindex="-1">{cel.title}</h2>
+    <p class="tagline">{cel.tagline}</p>
+    <p class="summary">{cel.summary}</p>
+    <dl class="facts">
+      {cel.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+    </dl>
+    <div class="notes">
+      <p><b>{card.limits}</b> {cel.limits}</p>
+      <p><b>{card.stack}</b> {cel.stack.join(', ')}.</p>
+      <p class="print-only"><b>{card.sources}</b> {[...new Set(cel.facts.map((fact) => fact.source))].join(', ')}</p>    </div>
+    <ul class="links" role="list">
+      {links.map(([name, url], i) => (
+        <li><a class={i === 0 ? 'btn' : 'more'} href={url}>{buttons[name]}<span class="sr">: {cel.title}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</article>

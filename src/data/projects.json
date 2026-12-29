@@ -1,0 +1,205 @@
+{
+  "sample": false,
+  "projects": [
+    {
+      "slug": "dress",
+      "title": "Nepali Traditional Dress",
+      "tagline": "Explore three Nepali garments in 3D and see how a model draws them.",
+      "summary": "I take you through Haku Patasi, Gunyu Cholo and Bakkhu in 3D. Follow a portrait from noise to cloth, then try judging generated pictures against a garment checklist.",
+      "facts": [
+        {
+          "label": "Mean dress score, Klein with descriptions",
+          "value": "4.52 out of 5",
+          "source": "results/v3/README.md"
+        },
+        {
+          "label": "Mean dress score, pre-Klein app (LoRA v2)",
+          "value": "2.74 out of 5",
+          "source": "results/v3/README.md"
+        },
+        {
+          "label": "Images in the first comparison",
+          "value": "216",
+          "source": "results/v3/README.md"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "Diffusers",
+        "Transformers",
+        "PEFT",
+        "Python",
+        "Astro",
+        "Three.js",
+        "Blender"
+      ],
+      "links": {
+        "site": "https://dress.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/nepali-dress-lora",
+        "lab": "https://dress.prashansa.com.np/lab/",
+        "paper": "https://dress.prashansa.com.np/paper/",
+        "talk": "https://dress.prashansa.com.np/talk/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/nepali-dress-lora/blob/main/nepali_dress_lora.ipynb"
+      },
+      "alt": "A figure wearing a patterned blue Bakkhu and a striped apron stands on a snowy platform beneath prayer flags, with sharp mountain peaks behind.",
+      "limits": "The dress scores come from automated ratings and still need review by someone who knows the garments."
+    },
+    {
+      "slug": "pustak",
+      "title": "Pustak",
+      "tagline": "Find your next book from a shelf you already love.",
+      "summary": "I built Pustak to find books from a shelf a reader already knows. Explore 100,000 works, import a reading list and see which books contributed to each pick. The catalogue and scorer run in your browser.",
+      "facts": [
+        {
+          "label": "Goodreads cold-book recall@50, tuned text",
+          "value": "11.88%",
+          "source": "SCOREBOARD.md"
+        },
+        {
+          "label": "Same test, base text encoder",
+          "value": "0.77%",
+          "source": "SCOREBOARD.md"
+        },
+        {
+          "label": "Readers in the cold-book comparison",
+          "value": "5,191",
+          "source": "SCOREBOARD.md"
+        }
+      ],
+      "stack": [
+        "scikit-learn",
+        "Polars",
+        "NumPy",
+        "Python",
+        "TypeScript",
+        "three.js",
+        "Astro",
+        "IndexedDB",
+        "Cloudflare Workers"
+      ],
+      "links": {
+        "site": "https://pustak.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/reads.prashansa.com.np",
+        "paper": "https://pustak.prashansa.com.np/paper/"
+      },
+      "alt": "An open clothbound atlas on a dark wooden table. Warm and cool lights rise from its curved pages in hills shaped by the density of the Goodreads book map.",
+      "limits": "Neither track shows a proven ranking gain over its best tuned baseline, and the Colab and Deploy button runs remain unrecorded."
+    },
+    {
+      "slug": "cnn-cats-dogs",
+      "title": "Cats and dogs",
+      "tagline": "Follow a dog photo through two ways of teaching a computer to spot a pet.",
+      "summary": "I compared a small network trained from scratch with a ResNet18 that started with ImageNet weights. Follow a dog photo through the layers in a point-cloud film, then look closely at a dog that ResNet18 called a cat.",
+      "facts": [
+        {
+          "label": "ResNet18 accuracy on 600 test photos",
+          "value": "94.3 %",
+          "source": "outputs/metrics.json"
+        },
+        {
+          "label": "CNN from scratch on the same 600 photos",
+          "value": "75.2 %",
+          "source": "outputs/metrics.json"
+        },
+        {
+          "label": "Shared test photos, one split and one seed",
+          "value": "600",
+          "source": "outputs/metrics.json"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "Torchvision",
+        "Python",
+        "Astro",
+        "Three.js"
+      ],
+      "links": {
+        "site": "https://cnn-cats-dogs.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/cnn-cats-dogs.prashansa.com.np",
+        "lab": "https://cnn-cats-dogs.prashansa.com.np/lab/",
+        "paper": "https://cnn-cats-dogs.prashansa.com.np/paper/",
+        "talk": "https://cnn-cats-dogs.prashansa.com.np/talk/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/cnn-cats-dogs.prashansa.com.np/blob/main/cnn_cats_dogs.ipynb"
+      },
+      "alt": "An orange tabby and a brown-and-white dog with a teal collar sit side by side on a cream background, both drawn from tiny colored dots.",
+      "limits": "The headline counts come from one test split and one seed, and the split did not check for related or duplicate photos."
+    },
+    {
+      "slug": "vin-ocr",
+      "title": "Plate Reader",
+      "tagline": "Follow an identifier from a stamped steel plate to its check digit.",
+      "summary": "I built a reader for vehicle, boat and equipment plates. Follow one invented identifier through the published engine, then change a character to see how the check digit responds.",
+      "facts": [
+        {
+          "label": "Frozen test exact · 156 photos, 1,769 MB",
+          "value": "69.9%",
+          "source": "docs/SCORES.md"
+        },
+        {
+          "label": "Earlier reader · same frozen test",
+          "value": "70.5%",
+          "source": "docs/SCORES.md"
+        },
+        {
+          "label": "Median warm time · local Lambda stand-in",
+          "value": "396 ms",
+          "source": "docs/SCORES.md"
+        }
+      ],
+      "stack": [
+        "PP-OCRv6",
+        "ONNX Runtime",
+        "Rust",
+        "WebAssembly",
+        "Astro",
+        "three.js"
+      ],
+      "links": {
+        "site": "https://vin-ocr-demo.pages.dev/",
+        "repo": "https://github.com/Prasha0x0/vin-ocr-demo"
+      },
+      "alt": "Raking light across an invented identifier stamped into brushed metal and held by four rivets.",
+      "limits": "Labels are model drafts and timings come from a Lambda stand-in because this image has never run on real AWS."
+    },
+    {
+      "slug": "gcn-cora",
+      "title": "What the citations know",
+      "tagline": "Follow a missed paper through two citation steps, then chart your own route.",
+      "summary": "I compared words alone with words and citations across 20 model seeds on Cora’s public split. The brass finder follows paper 1790 as its prediction changes. In the atlas you can walk the same links, inspect the four models’ answers and measure the shortest route between papers.",
+      "facts": [
+        {
+          "label": "GCN mean test accuracy, public split",
+          "value": "82.5%",
+          "source": "results/experiment.json#/tables/public/GCN/mean"
+        },
+        {
+          "label": "Words-only mean test accuracy, public split",
+          "value": "58.5%",
+          "source": "results/experiment.json#/tables/public/MLP/mean"
+        },
+        {
+          "label": "Hidden test citations in the first ten",
+          "value": "189 of 527",
+          "source": "results/experiment.json#/tables/recovery/test"
+        }
+      ],
+      "stack": [
+        "PyTorch Geometric",
+        "PyTorch",
+        "scikit-learn",
+        "Astro",
+        "three.js"
+      ],
+      "links": {
+        "site": "https://gcn-cora.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/gcn-cora.prashansa.com.np",
+        "lab": "https://gcn-cora.prashansa.com.np/lab/",
+        "paper": "https://gcn-cora.prashansa.com.np/paper/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/gcn-cora.prashansa.com.np/blob/main/notebooks/cora.ipynb"
+      },
+      "alt": "A brass finder centres on the corrected paper. Three branches reach its immediate neighbours and divide across a second ring.",
+      "limits": "The classification results describe one public split of Cora, a small, older citation graph."
+    }
+  ]
+}

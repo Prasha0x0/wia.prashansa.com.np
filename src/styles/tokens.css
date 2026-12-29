@@ -1,0 +1,55 @@
+@font-face { font-family: Newsreader; src: url('../assets/fonts/newsreader.woff2') format('woff2'); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Archivo; src: url('../assets/fonts/archivo.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+
+  /* The room is always dark, because a light table needs a dark room. */
+  --room: #0e0f11;
+  --room-2: #1b1d20;
+  --room-line: #3d4045;
+  --room-ink: #ece6d6;
+  --room-muted: #b4b1a6;
+  --lamp: #ffe6b5;
+
+  /* Ledger paper in pale green, the colour of old exposure sheets. */
+  --paper: light-dark(#eaf0e1, #222a2c);
+  --paper-2: light-dark(#dde6d3, #2b3536);
+  --rule: light-dark(#a3b8a4, #4d5e5b);
+  --ink: light-dark(#22272a, #eef0e6);
+  --body: light-dark(#363d3e, #d6dbd1);
+  --muted: light-dark(#454f49, #b2beb5);
+  /* The lamp stands to the right of the paper, so that side is lit and the other one is in the shade. */
+  --lit: light-dark(rgb(255 240 196 / .85), rgb(255 200 120 / .16));
+  --shade: light-dark(rgb(28 42 36 / .13), rgb(0 0 0 / .3));
+  --light: linear-gradient(90deg, var(--shade), transparent 42%, transparent 58%, var(--lit));
+
+  /* Blue pencil is what comes next and what you can open. Red pencil is what was before. */
+  --blue: light-dark(#2757a6, #9cc0ff);
+  --red: light-dark(#ac3127, #ff9f8c);
+  --button: light-dark(#22272a, #eef0e6);
+  --button-hover: light-dark(#2757a6, #bcd4ff);
+  --on-button: light-dark(#f7faf2, #1b2123);
+  --shadow: 1px 0 0 rgb(255 232 180 / .8), -3px 5px 10px rgb(0 0 0 / .5), -20px 30px 60px rgb(0 0 0 / .65);
+
+  --display: Newsreader, Georgia, 'Times New Roman', serif;
+  --font: Archivo, 'Helvetica Neue', Arial, sans-serif;
+
+  --h1: clamp(2.35rem, 1.7rem + 2.3vw, 4.1rem);
+  --h2: clamp(1.9rem, 1.5rem + 1.35vw, 3rem);
+  --lead: clamp(1.15rem, 1.02rem + .45vw, 1.45rem);
+  --text: clamp(1rem, .9rem + .2vw, 1.15rem);
+  --small: .925rem;
+  --micro: .85rem;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --gutter: 20px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --head: 52px;
+  --bar: 64px;
+}
+:root[data-paper='light'] { color-scheme: light; }
+:root[data-paper='dark'] { color-scheme: dark; }
+@media (min-width: 900px) { :root { --gutter: 36px; --head: 50px; --bar: 64px; } }
+@media (max-width: 899px) { :root { --bar: 58px; } }
+@media (max-height: 520px) { :root { --head: 44px; --bar: 50px; } }

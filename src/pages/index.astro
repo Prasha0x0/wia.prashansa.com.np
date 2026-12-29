@@ -1,0 +1,99 @@
+---
+import BallMark from '../components/BallMark.astro';
+import DrawSlide from '../components/DrawSlide.astro';
+import Sheet from '../components/Sheet.astro';
+import Slide from '../components/Slide.astro';
+import Window from '../components/Window.astro';
+import { draw, end, labels, links, site, start } from '../data/copy.ts';
+import Base from '../layouts/Base.astro';
+import { cels as load, last } from '../lib/deck.ts';
+
+const cels = await load();
+const stops = [
+  { id: 'start', name: start.nav },
+  ...cels.map((cel) => ({ id: cel.slug, name: `${cel.rank}. ${cel.title}` })),
+  { id: 'draw', name: draw.nav },
+  { id: 'end', name: end.nav },
+];
+const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : start.sheet;
+---
+<Base title={`${site.title}, by ${site.name}`} description={site.description}>
+  <a class="skip" href="#start">{labels.skip}</a>
+
+  <header class="head">
+    <a class="brand" href="#start">
+      <svg viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M2 3.5h7a2.5 2.5 0 0 1 0 5H2a2.5 2.5 0 0 1 0-5zM17 2a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM25 3.5h7a2.5 2.5 0 0 1 0 5h-7a2.5 2.5 0 0 1 0-5z" /></svg>
+      {site.name}
+    </a>
+    <nav aria-label={labels.pageNav}>
+      <a class="tool" href="#sheet" id="open-sheet">{labels.sheet}</a>
+      <button class="tool js-only" type="button" id="paper-toggle">{labels.darkPaper}</button>
+    </nav>
+  </header>
+
+  <main id="deck">
+    <article class="slide first" id="start" data-slide data-on aria-labelledby="start-title">
+      <Window alt={start.alt} src="/drawings/start.svg" small="/drawings/start.svg" large="/drawings/start.svg" title={start.title} label={labels.openingCel} first>
+        <div class="opening-tools js-only" data-opening-tools hidden>
+          <button class="tool" type="button" id="opening-pause">{labels.pause}</button>
+          <button class="tool" type="button" id="opening-skip"><span>{labels.skipOpening[0]}<span class="long">{labels.skipOpening[1]}</span>{labels.skipOpening[2]}</span></button>
+          <button class="tool" type="button" id="opening-again" hidden><span>{labels.playOpening[0]}<span class="long">{labels.playOpening[1]}</span>{labels.playOpening[2]}</span></button>
+        </div>
+      </Window>
+      <div class="card">
+        <h1 id="start-title" tabindex="-1">{start.title}</h1>
+        <p class="tagline">{start.hello}</p>
+        <p class="summary">{start.wiaBefore} <a href={links.wia}>{start.wiaName}</a>{start.wiaAfter}</p>
+        <p class="summary">{start.how}</p>
+        <ul class="links" role="list">
+          {cels[0] && <li><a class="btn" href={`#${cels[0].slug}`}>{start.first}</a></li>}
+          <li><a class:list={['btn', cels[0] && 'quiet']} href="#sheet">{all}</a></li>
+        </ul>
+        <p class="print-only contact-line">{links.portfolio} &nbsp; {links.github} &nbsp; {links.email}</p>
+        <p class="small">{start.personal}</p>
+      </div>
+    </article>
+
+    <Sheet cels={cels} last={last} />
+
+    {cels.map((cel) => <Slide cel={cel} total={cels.length} />)}
+
+    <DrawSlide />
+
+    <article class="slide last" id="end" data-slide aria-labelledby="end-title">
+      <Window alt={end.alt} src="/drawings/end.svg" small="/drawings/end.svg" large="/drawings/end.svg" title={end.title} label={labels.closingCel} />
+      <div class="card">
+        <h2 id="end-title" tabindex="-1">{end.title}</h2>
+        <p class="summary">{end.text}</p>
+        <p class="mail"><a href={`mailto:${links.email}`}>{links.email}</a></p>
+        <ul class="links" role="list">
+          <li><a class="btn" href={links.portfolio}>{labels.portfolio}</a></li>
+          <li><a class="btn quiet" href={links.github}>{labels.github}</a></li>
+        </ul>
+        <p class="small">{start.personal} <a href={links.source}>{end.source}</a>, <a href="/licences.txt">{end.licences}</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <nav class="bar js-only" id="bar" aria-label={labels.slideNav}>
+    <button class="tool step" type="button" id="back"><span aria-hidden="true">←</span> {labels.back}</button>
+    <ol class="timing" role="list">
+      {stops.map((stop, i) => (
+        <li><a href={`#${stop.id}`} data-stop={i} draggable="false"><BallMark index={i} last={last} kind="strip" /><span class="sr">{stop.name}</span></a></li>
+      ))}
+    </ol>
+    <div class="peek" id="peek" aria-hidden="true" hidden><img alt="" width="400" height="250" /><span></span></div>
+    <a class="tool place" href="#sheet"><span><span data-place>{start.nav}</span><span aria-hidden="true"> · {labels.phoneSheet}</span></span><span class="sr">. {labels.openSheet}</span></a>
+    <div class="bar-tools">
+      <button class="tool" type="button" id="present">{labels.present}</button>
+      <button class="tool" type="button" id="full" hidden>{labels.full}</button>
+    </div>
+    <button class="tool step" type="button" id="next">{labels.next} <span aria-hidden="true">→</span></button>
+  </nav>
+  <button class="tool leave" type="button" id="leave" hidden>{labels.leave}</button>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <script>
+    import '../scripts/deck.ts';
+  </script>
+</Base>

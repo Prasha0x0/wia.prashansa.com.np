@@ -1,0 +1,248 @@
+/* The table and the slides. First the plain page, then the deck (html.js). */
+
+/* Header: the edge of the desk. */
+.head { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--head); padding: 0 var(--gutter); background: var(--room); border-bottom: 1px solid var(--room-line); }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; color: var(--room-ink); font: 500 1.12rem/1.1 var(--display); text-decoration: none; }
+.brand svg { flex: none; fill: none; stroke: var(--lamp); stroke-width: 1.4; }
+.head nav { display: flex; gap: var(--s-2); }
+.head .tool { border-color: transparent; }
+.head .tool:hover { border-color: var(--room-line); }
+
+/* The cel: picture, clear edge, and the paper strip with the peg holes. */
+.window { position: relative; width: 100%; }
+.cel { position: relative; padding: 6.25% 7.5% 0; background: rgb(214 230 232 / .13); box-shadow: 0 0 0 1px rgb(236 246 246 / .3) inset; border-radius: 3px; }
+.cel img, .cel video { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #dcd3bd; }
+.cel video { position: absolute; top: 0; left: 7.5%; width: 85%; }
+.strip { width: calc(100% + 17.6%); max-width: none; margin: 4% -8.8% 0; fill: #efe6d0; }
+.loop-link { display: inline-block; margin-top: var(--s-3); padding: 6px 0; color: var(--lamp); }
+
+/* The card with the words. */
+/* A sheet of exposure paper on the desk: punched, with the ticks of the frames at its edge, lit by the lamp beside it. */
+.card {
+  --pad: clamp(18px, 1.9vw, 32px);
+  padding: 42px var(--pad) var(--pad);
+  background:
+    url('../assets/holes.svg') 50% 13px / 250px 18px no-repeat,
+    repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 104px) 0 0 / 13px 100% no-repeat,
+    repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 13px) 0 0 / 7px 100% no-repeat,
+    var(--light), var(--paper);
+  font-size: var(--text); line-height: 1.5;
+}
+.card > * + * { margin-top: var(--s-4); }
+.form { display: flex; margin-top: 0; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); padding-bottom: 7px; border-bottom: 3px double var(--rule); color: var(--muted); font-size: var(--small); font-stretch: 84%; }
+.form b { color: var(--ink); font: 500 1.15rem/1 var(--display); font-feature-settings: 'lnum'; }
+.form .sample { margin-left: auto; padding: 1px 7px; background: var(--red); color: var(--paper); font-weight: 650; }
+.tagline { color: var(--ink); font: 460 var(--lead)/1.38 var(--display); }
+/* The strongest result is large. The two that explain it stand under it. */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1px; padding: 8px 10px 9px 0; }
+.facts div:first-child { grid-column: 1 / -1; flex-direction: row-reverse; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.facts div:last-child { padding-left: 12px; padding-right: 0; border-left: 1px solid var(--rule); }
+.facts dt { color: var(--muted); font-size: var(--micro); line-height: 1.28; }
+.facts dd { color: var(--ink); font: 480 1.35rem/1.1 var(--display); font-feature-settings: 'lnum'; }
+.facts div:first-child dt { flex: 1; font-size: var(--small); }
+.facts div:first-child dd { flex: 0 1 auto; max-width: 62%; font-size: clamp(2rem, 1.4rem + 1.4vw, 2.9rem); line-height: 1; letter-spacing: -.02em; }
+.notes { color: var(--muted); font-size: var(--small); line-height: 1.45; }
+.notes b { color: var(--body); font-weight: 640; }
+.notes p + p { margin-top: 5px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.links .btn + .btn, .links li:has(.btn) + li:has(.btn) { margin-left: -8px; }
+.more { display: inline-block; padding: 6px 0; font-size: var(--small); font-weight: 580; }
+.mail { font: 460 var(--lead)/1.4 var(--display); overflow-wrap: anywhere; }
+.small { color: var(--muted); font-size: var(--small); line-height: 1.45; }
+.lost { display: grid; place-items: center; min-height: 100svh; padding: var(--gutter); }
+.lost .card { max-width: 34rem; }
+
+/* The plain page: all slides in one column. */
+html:not(.js) main { display: grid; gap: var(--s-8); width: min(1120px, 100% - 2 * var(--gutter)); margin: var(--s-7) auto var(--s-8); }
+html:not(.js) .slide { display: grid; gap: var(--s-5); scroll-margin-top: var(--s-5); }
+@media screen and (min-width: 900px) {
+  html:not(.js) .slide { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: var(--s-6); }
+}
+
+/* ---- The deck ---- */
+html.js, html.js body { height: 100%; overflow: clip; overscroll-behavior: none; }
+html.js .head { position: fixed; inset: 0 0 auto; }
+html.js main { position: fixed; inset: 0; }
+
+/* The room without WebGL, and before the scene is there: lamp light behind the cels. */
+html.js main::before {
+  content: ''; position: absolute; inset: calc(var(--head) + 2.4svh) -40px calc(var(--bar) + 2.4svh) 32vw; border-radius: 12px;
+  background: radial-gradient(64% 68% at 60% 40%, #fff9e8 0, #ffe3a6 38%, #eda94f 72%, #8a4f1a 100%);
+  box-shadow: 0 0 0 1px #ffd28a, 0 0 0 11px #17181a, 0 0 0 12px #47392a, 0 0 60px 14px rgb(255 160 62 / .5), 0 0 190px 60px rgb(255 140 46 / .2);
+}
+@media (prefers-color-scheme: dark) { html.js:not([data-paper='light']) main::before { filter: brightness(.72); } }
+html.js[data-paper='dark'] main::before { filter: brightness(.72); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s linear; }
+html[data-gl='live'] #scene { opacity: 1; }
+html[data-gl='live'] main::before { opacity: 0; }
+html[data-gl='live'][data-fade] #scene { opacity: 0; transition-duration: .16s; }
+
+html.js .slide {
+  --pic: min(57.5vw, (100svh - var(--head) - var(--bar)) * 1.13, 100vw - 2 * var(--gutter) - 22rem - 8vw);
+  position: absolute; inset: var(--head) 0 var(--bar);
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--pic); column-gap: 2.4vw; align-items: center;
+  padding: 0 calc(var(--gutter) + 4.2vw) 0 var(--gutter);
+  visibility: hidden; opacity: 0; transition: opacity .22s linear, visibility 0s .22s;
+}
+html.js .slide[data-on] { visibility: visible; opacity: 1; transition: opacity .34s .16s linear, visibility 0s; }
+html.js .slide .card { grid-column: 1; grid-row: 1; position: relative; z-index: 3; max-height: calc(100% - 24px); max-width: 40rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+/* The frame of the picture. It is the same on each slide, and the scene measures it. */
+html.js .window { grid-column: 2; grid-row: 1; margin-top: 4%; margin-bottom: 17.5%; }
+html.js .cel { padding: 0; background: none; box-shadow: none; }
+html.js .cel::before { content: ''; position: absolute; z-index: -1; inset: -10% -7.5% -28%; background: rgb(255 246 222 / .8); border: 1px solid #7d95a0; box-shadow: 13px -13px 0 -2px #e4e6e3, 13px -13px 0 0 #3f6fb8, 25px -25px 0 -3px #e8e6db, 25px -25px 0 -1px #7f9fd2; border-radius: 3px; }
+html.js .cel img { outline: 2px solid #22272a; }
+/* The pegs look through the holes of the strip. */
+html.js .strip { background: linear-gradient(#8a9198, #4b5157 60%); box-shadow: 0 -1px 0 #cfc5aa; }
+html.js .cel { isolation: isolate; }
+html.js .cel, html.js main::before { transition: opacity .5s linear; }
+html.js .cel video { left: 0; width: 100%; }
+html.js .strip { position: absolute; top: 106.5%; left: 0; width: 115%; margin: 0 -7.5%; }
+/* With the scene, the picture stays in the page for readers of the text, but the cel in the scene is what you see. */
+html[data-gl='live'] .cel { opacity: 0; }
+
+.loop-toggle svg { flex: none; fill: currentColor; }
+.window[data-plays] .go, .window:not([data-plays]) .stop { display: none; }
+.loop-toggle, .opening-tools { position: absolute; z-index: 3; }
+/* Small buttons in the corner of the picture and on the strip. The picture needs the room. */
+html.js .loop-toggle { bottom: 10px; right: 10px; width: 42px; height: 42px; padding: 0; }
+html.js .opening-tools { bottom: -25.5%; right: 0; display: flex; gap: var(--s-2); }
+.opening-tools .long, .loop-toggle .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The bar: a timing chart. Each ball is one slide, and all of them are one bounce. */
+.bar { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: var(--s-3); height: var(--bar); padding: 0 var(--gutter); background: var(--room); border-top: 1px solid var(--room-line); }
+.timing { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.timing li { flex: 0 1 60px; min-width: 24px; background: linear-gradient(var(--room-line), var(--room-line)) 0 calc(50% + 15.5px) / 100% 1px no-repeat; }
+.timing a { display: grid; justify-items: center; }
+.ball { overflow: visible; }
+.timing ellipse { fill: none; stroke: #86b2ff; stroke-width: 1.6; transition: fill .3s, stroke .3s; }
+.timing .tick { stroke: var(--room-line); stroke-width: 1.4; }
+.timing a[data-before] ellipse { stroke: #ff8d7a; stroke-dasharray: 3 2; }
+.timing a[aria-current] ellipse { fill: var(--lamp); stroke: var(--lamp); }
+.timing a[aria-current] .tick { stroke: var(--lamp); stroke-width: 3; }
+.timing a:hover ellipse { fill: rgb(255 230 181 / .4); }
+.place { display: none; }
+.bar-tools { display: flex; gap: var(--s-2); }
+.leave { position: fixed; z-index: 40; right: 14px; bottom: 14px; opacity: 0; transition: opacity .3s; }
+html[data-awake] .leave, .leave:focus-visible { opacity: 1; }
+
+@media screen and (max-width: 1199px) and (min-width: 900px) {
+  .bar-tools { display: none; }
+}
+
+/* The preview above the timing chart, and pulling along the chart. */
+.timing { touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.timing a { cursor: pointer; -webkit-user-drag: none; }
+html[data-scrub], html[data-scrub] * { cursor: grabbing !important; }
+.timing a[data-hand] ellipse { fill: #ff7a55; stroke: #ff7a55; stroke-dasharray: none; }
+html[data-scrub] .slide[data-on] { opacity: .0; transition: opacity .15s linear; }
+.peek { position: fixed; z-index: 35; bottom: calc(var(--bar) + 10px); width: 196px; padding: 7px 7px 0; transform: translateX(-50%); background: var(--room); border: 1px solid var(--room-line); border-radius: 3px; pointer-events: none; }
+.peek img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--room-2); }
+.peek span { display: block; padding: 6px 2px 7px; color: var(--room-ink); font-size: var(--micro); line-height: 1.25; font-weight: 560; text-align: center; }
+
+/* The visitor's cel. The canvas lies exactly on the cel of the scene, and it waits until that one lies still. */
+.pad { position: absolute; z-index: 2; inset: 0; }
+.pad canvas { width: 100%; height: 100%; outline: 2px solid #22272a; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.pad-hint { position: absolute; inset: auto 0 44%; color: #2b62b4; font: 460 clamp(1.3rem, 2.4vw, 2.1rem)/1 var(--display); text-align: center; pointer-events: none; }
+html[data-gl='live'][data-moving] .pad { visibility: hidden; }
+.pencils { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: var(--s-4) 0 0; padding: 0; border: 0; }
+.pencil { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px 6px 30px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink); font-size: var(--small); font-weight: 560; cursor: pointer; }
+.pencil::before { content: ''; position: absolute; left: 12px; top: 50%; width: 9px; height: 20px; transform: translateY(-50%) rotate(24deg); border: 1px solid rgb(0 0 0 / .35); border-radius: 1px 1px 5px 5px; background: #3a3d40; }
+.pencil.ink-1::before { background: #2b62b4; }
+.pencil.ink-2::before { background: #be3426; }
+.pencil.ink-3::before { width: 13px; height: 16px; border-radius: 3px; background: #e9a59a; }
+.pencil input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pencil:has(:checked) { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+.pencil:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sheets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sheets .btn { padding-inline: 13px; }
+.sheets .arrow { min-width: 38px; padding-inline: 0; }
+.sheets .count { flex: 0 1 6.2rem; min-width: 5rem; color: var(--ink); font: 480 1.02rem/1 var(--display); font-feature-settings: 'lnum'; text-align: center; }
+.btn:disabled { border-color: var(--rule); background: transparent; color: var(--muted); cursor: default; }
+.btn.flip:not(:disabled) { border-color: #c23f22; background: #c23f22; color: #fff; }
+.btn.flip:not(:disabled):hover { background: #9f3019; }
+.extras { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.extras button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--blue); font-size: var(--small); font-weight: 560; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.extras button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+
+@media screen and (max-width: 599px) {
+  .pencils { gap: 4px; }
+  .pencil { flex: 1 1 auto; padding: 6px 5px 6px 23px; font-size: .84rem; font-stretch: 88%; }
+  .pencil::before { left: 8px; }
+  .sheets { gap: 5px; }
+  .sheets .count { flex: 1; min-width: 4.9rem; font-size: 1rem; }
+  .sheets .btn { padding-inline: 10px; font-size: .88rem; }
+  .sheets .arrow { min-width: 40px; }
+}
+
+/* Present mode: only the table and the few words that a room can read. */
+html.js[data-present] .head, html.js[data-present] .bar { display: none; }
+html.js[data-present] .slide { --pic: min(64vw, 100svh * 1.12); inset: 0; }
+html.js[data-present] .slide .notes, html.js[data-present] .slide .links { display: none; }
+html.js[data-present] .slide .card { padding-bottom: var(--pad); }
+
+/* Phones: the cel is above and does not move. The card runs over it when you scroll. */
+@media screen and (max-width: 899px) and (min-height: 521px) {
+  html.js .slide, html.js[data-present] .slide {
+    --pic: min(100vw - 30px, 47svh);
+    --side: calc((100vw - var(--pic)) / 2); display: block; padding: 0 var(--side); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none;
+  }
+  html.js .window { position: sticky; top: clamp(34px, 7svh, 60px); width: var(--pic); margin: clamp(34px, 7svh, 60px) auto 0; padding-bottom: 0; }
+  html.js .slide .card { position: relative; z-index: 4; max-width: none; max-height: none; overflow: visible; margin: calc(var(--pic) * .225) calc(-1 * var(--side)) 0; min-height: 60%; border-radius: 0; padding: 38px var(--gutter) 28px; --light: linear-gradient(var(--lit), transparent 110px); }
+  /* Here the cel is as wide as the screen, and not wider. */
+  html.js .cel::before { inset-inline: calc(-1 * var(--side)); }
+  html.js .strip { width: calc(100% + 2 * var(--side)); margin: 0 calc(-1 * var(--side)); }
+  .card > * + * { margin-top: var(--s-3); }
+  html.js .slide.first h1 { font-size: 2.15rem; }
+  html.js .opening-tools, html.js .loop-toggle { z-index: 5; }
+  #open-sheet { display: none; }
+  .timing, .bar-tools { display: none; }
+  .place { display: inline-flex; flex: 1; border-color: transparent; font-stretch: 90%; overflow: hidden; }
+  .step { min-width: 84px; }
+  html.js main::before { inset: calc(var(--head) + 6px) -12px auto; height: calc(100vw * .82); max-height: 46svh; border-radius: 10px; }
+}
+@media screen and (max-width: 420px) {
+  .brand { gap: 9px; font-size: 1rem; }
+  .head .tool { padding-inline: 8px; }
+}
+@media screen and (max-width: 359px) {
+  .bar { gap: 6px; }
+  .bar .step { min-width: 0; padding-inline: 9px; }
+  .bar .place { padding-inline: 2px; font-size: .84rem; }
+}
+@media screen and (max-width: 359px) { .brand svg { display: none; } .head { gap: 4px; } .head .tool { padding-inline: 5px; } }
+
+/* Beside the cel, the card can be longer than the screen. Its buttons stay in view. */
+@media screen and (min-width: 900px), screen and (max-height: 520px) {
+  html.js .slide .card { padding-bottom: 0; }
+  html.js .slide .card .links { position: sticky; z-index: 1; bottom: 0; margin-inline: calc(-1 * var(--pad)); padding: 8px var(--pad) clamp(12px, 1.4vw, 22px); background: var(--light), var(--paper); }
+  html.js .slide .card .small { margin-top: 0; padding-bottom: clamp(14px, 1.8vw, 26px); }
+}
+
+/* A phone on its side, or a very low window. */
+@media screen and (max-height: 520px) {
+  :root { --h1: 1.9rem; --h2: 1.6rem; --lead: 1.05rem; }
+  .card > * + * { margin-top: 8px; }
+  .btn { min-height: 40px; padding: 7px 13px; }
+  html.js .slide { --pic: min(47vw, (100svh - var(--head) - var(--bar)) * 1.12); column-gap: 3.4vw; padding-right: calc(var(--gutter) + 3vw); }
+  html.js .slide .card { --pad: 18px; max-height: 100%; padding: 34px 18px 0; }
+  html.js .slide .card .links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 6px 9px; }
+  .links li { flex: none; }
+  .timing li { flex-basis: 34px; }
+  .bar-tools { display: none; }
+}
+@media screen and (max-height: 520px) and (max-width: 720px) {
+  .timing { display: none; }
+  .place { display: inline-flex; flex: 1; border-color: transparent; }
+}
+/* Laptops with a low screen. */
+@media screen and (min-width: 900px) and (max-height: 800px) {
+  .card { --pad: 24px; padding-top: 38px; }
+  .card > * + * { margin-top: 10px; }
+  :root { --h1: clamp(2.2rem, 1.5rem + 1.9vw, 3.2rem); --h2: clamp(1.75rem, 1.3rem + 1.1vw, 2.3rem); --lead: 1.12rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .slide .card { transform: translateY(14px); transition: transform .5s var(--ease); }
+  html.js .slide[data-on] .card { transform: none; }
+}

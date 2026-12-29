@@ -1,0 +1,58 @@
+---
+// The exposure sheet: the index of the deck, the overview (key O), the first printed page, and the plain version.
+import { card, columns, sheet, shortLinks } from '../data/copy.ts';
+import type { Cel } from '../lib/deck.ts';
+import BallMark from './BallMark.astro';
+interface Props { cels: Cel[]; last: number }
+const { cels, last } = Astro.props;
+const two = (v: number) => String(v).padStart(2, '0');
+---
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-paper">
+    <header class="sheet-head">
+      <h2 id="sheet-title">{sheet.title}</h2>
+      <p>{sheet.intro}</p>
+      <button class="btn quiet js-only" type="button" id="sheet-close">{sheet.back}</button>
+    </header>
+    {cels.length === 0 ? <p class="empty">{sheet.empty}</p> : (
+      <table role="table">
+        <caption class="sr">{sheet.caption}</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">{columns.scene}</th>
+            <th role="columnheader" scope="col">{columns.project}</th>
+            <th role="columnheader" scope="col">{columns.fact}</th>
+            <th role="columnheader" scope="col" class="action">{columns.action}</th>
+            <th role="columnheader" scope="col">{columns.links}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {cels.map((cel) => (
+            <tr role="row" data-row={cel.slug}>
+              <td role="cell" class="number">{two(cel.rank)}</td>
+              <th role="rowheader" scope="row"><a href={`#${cel.slug}`}>{cel.title}</a></th>
+              <td role="cell" class="fact"><b>{cel.facts[0]!.value}</b> <span>{cel.facts[0]!.label}</span><small>{card.sources} {[...new Set(cel.facts.map((fact) => fact.source))].join(', ')}</small></td>
+              <td role="cell" class="action"><BallMark index={cel.rank} last={last} kind="row" /></td>
+              <td role="cell" class="out">
+                <ul role="list">
+                  {Object.entries(cel.links).map(([name, url]) => (
+                    <li><a href={url}>{shortLinks[name]}<span class="sr">: {cel.title}</span></a></li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    <footer class="sheet-foot js-only">
+      <p class="keys">
+        {sheet.keys.map(({ keys, action }, i) => (
+          <Fragment>{i > 0 && ' · '}{keys.map((key) => <Fragment><kbd>{key}</kbd>{' '}</Fragment>)}{action}</Fragment>
+        ))}
+      </p>
+      <label class="letters"><input type="checkbox" id="letters" checked /> {sheet.letters}</label>
+      <button class="btn quiet" type="button" id="print">{sheet.print}</button>
+    </footer>
+  </div>
+</dialog>

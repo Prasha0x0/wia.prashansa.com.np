@@ -1,0 +1,47 @@
+/* On paper: the exposure sheet first, then one page for each project. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root, :root[data-paper] { color-scheme: light; --paper: #fff; --paper-2: #eef1ea; --shadow: none; }
+  html, html.js, html.js body { height: auto; overflow: visible; background: #fff; color: #22272a; font-size: 10.5pt; }
+  .head, .bar, .skip, .leave, .js-only, #scene, #live, .strip, .loop-link, .slide .btn[href^='#'], html.js main::before { display: none !important; }
+  .print-only { display: block; }
+
+  html main, html:not(.js) main, html.js main { position: static; display: block; width: auto; margin: 0; }
+  html:not(.js) .slide, html.js .slide, html.js[data-present] .slide {
+    position: static; display: flex; flex-direction: column; align-items: stretch; gap: 6mm; visibility: visible; opacity: 1; padding: 0; margin: 0;
+    break-before: page; break-inside: avoid; overflow: visible; transition: none;
+  }
+  html:not(.js) .slide.first, html.js .slide.first { break-before: auto; gap: 0; margin-bottom: 6mm; }
+  .slide.first .window, .slide.last { display: none !important; }
+
+  html .window, html.js .window { position: static; order: 0; width: 100%; margin: 0; padding: 0; }
+  html .cel, html.js .cel, html[data-gl='live'] .cel { opacity: 1; padding: 0; background: none; box-shadow: none; }
+  html.js .cel::before, .cel video { display: none; }
+  /* An outline would also show at the foot of the page before. */
+  html .cel img, html.js .cel img { width: 158mm; border: .4mm solid #22272a; outline: 0; }
+  html .slide .card, html.js .slide .card { order: 1; background: none; box-shadow: none; max-width: none; max-height: none; min-height: 0; margin: 0; padding: 0; overflow: visible; transform: none; transition: none; }
+  html.js[data-present] .slide .notes { display: block; }
+  html.js[data-present] .slide .links { display: flex; }
+
+  html .slide .card .links, html.js .slide .card .links { display: block; position: static; padding: 0; background: none; box-shadow: none; }
+  .slide .btn, .slide .btn.quiet { display: block; min-height: 0; padding: .5mm 0; border: 0; background: none; color: #22272a; text-align: left; }
+  .slide .btn .sr { display: none; }
+  .slide .btn::after { content: ': ' attr(href); font-weight: 400; }
+
+  .slide .card > * + * { margin-top: 3mm; }
+  .slide .more { display: block; padding: .5mm 0; overflow-wrap: anywhere; color: #22272a; text-decoration: none; }
+  .slide .more .sr { display: none; }
+  .slide .more::after { content: ': ' attr(href); font-weight: 400; }
+
+  html .sheet, html.js .sheet, html.js .sheet[open] { display: block; position: static; width: auto; max-width: none; max-height: none; margin: 0; overflow: visible; animation: none; }
+  .sheet-paper { padding: 0; }
+  .sheet table { font-size: 9.5pt; }
+  /* On paper each project names its sources on its own page. */
+  .sheet .fact small, .sheet .action { display: none; }
+  .sheet .out { width: 58mm; }
+  .sheet th, .sheet td { padding: 1mm 2.4mm; }
+  .sheet tr { break-inside: avoid; }
+  .sheet tr[data-now] { background: none; }
+  .sheet a { color: #22272a; }
+  * { print-color-adjust: exact; }
+}

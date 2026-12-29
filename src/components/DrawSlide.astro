@@ -1,0 +1,38 @@
+---
+// The visitor's own cel. It needs scripts, so the plain page and the print version do not have it.
+import { draw } from '../data/copy.ts';
+import Window from './Window.astro';
+---
+<article class="slide draw js-only" id="draw" data-slide aria-labelledby="draw-title">
+  <Window alt={draw.alt} src="/drawings/draw.svg" small="/drawings/draw.svg" large="/drawings/draw.svg" title={draw.title} label={draw.nav}>
+    <div class="pad">
+      <canvas role="img" aria-label={draw.canvas.replace('#', '1').replace('#', '1')}></canvas>
+      <p class="pad-hint" data-pad-hint aria-hidden="true">{draw.hint}</p>
+    </div>
+  </Window>
+  <div class="card">
+    <h2 id="draw-title" tabindex="-1">{draw.title}</h2>
+    <p class="tagline">{draw.tagline}</p>
+    <fieldset class="pencils">
+      <legend class="sr">{draw.pencils}</legend>
+      {draw.inks.map((name, i) => (
+        <label class={`pencil ink-${i}`}><input type="radio" name="pencil" value={i} checked={i === 0} /><span>{name}</span></label>
+      ))}
+    </fieldset>
+    <div class="sheets">
+      <button class="btn quiet arrow" type="button" data-pad="earlier"><span aria-hidden="true">←</span><span class="sr">{draw.earlier}</span></button>
+      <span class="count" data-pad-count>{draw.count.replace('#', '1').replace('#', '1')}</span>
+      <button class="btn quiet arrow" type="button" data-pad="later"><span aria-hidden="true">→</span><span class="sr">{draw.later}</span></button>
+      <button class="btn" type="button" data-pad="add">{draw.add}</button>
+      <button class="btn flip" type="button" data-pad="flip">{draw.flip}</button>
+    </div>
+    <div class="extras">
+      <button type="button" data-pad="undo">{draw.undo}</button>
+      <button type="button" data-pad="remove">{draw.remove}</button>
+      <button type="button" data-pad="clear">{draw.clear}</button>
+      <button type="button" data-pad="example">{draw.example}</button>
+      <button type="button" data-pad="save">{draw.save}</button>
+    </div>
+    <p class="small">{draw.text}</p>
+  </div>
+</article>
