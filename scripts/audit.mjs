@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { base, devices, folder, openScene, still, withBrowser } from './browser.mjs';
 import { serve } from './serve.mjs';
+import { start } from '../src/data/copy.ts';
 
 const { values } = parseArgs({ options: { samples: { type: 'boolean', default: false }, only: { type: 'string' } } });
 const parts = values.only?.split(',') ?? ['deck', 'axe', 'layout', 'plain', 'print', 'lighthouse'];
@@ -310,7 +311,7 @@ async function plain(browser, origin) {
       assert.ok(await page.locator(`#${project.slug} img`).isVisible());
     }
     assert.ok(await page.locator('#sheet').isVisible());
-    assert.ok(words.includes('not an official page of WIA Nepal'));
+    assert.ok(words.includes(start.personal));
   }));
   await check('without WebGL: the page shows its own pictures', () => visit(browser, origin, devices.desktop, async (page) => {
     await pages(page, origin, `#${projects[0].slug}`);
