@@ -80,9 +80,10 @@
       "links": {
         "site": "https://pustak.prashansa.com.np/",
         "repo": "https://github.com/Prasha0x0/reads.prashansa.com.np",
+        "lab": "https://pustak.prashansa.com.np/lab/",
         "paper": "https://pustak.prashansa.com.np/paper/"
       },
-      "alt": "Clothbound books rise in front of blue and amber hills of light on the curved pages of an open atlas.",
+      "alt": "Two wooden shelves hold clothbound books in front of the glowing blue and amber hills of an open atlas.",
       "limits": "Neither track shows a proven ranking gain over its best tuned baseline, and the Colab and Deploy button runs remain unrecorded."
     },
     {
@@ -221,7 +222,7 @@
           "source": "results/experiment.json#/tables/public/MLP/mean"
         },
         {
-          "label": "Hidden test citations in the first ten",
+          "label": "Hidden test links in top ten from either end",
           "value": "189 of 527",
           "source": "results/experiment.json#/tables/recovery/test"
         }
@@ -240,7 +241,7 @@
         "paper": "https://gcn-cora.prashansa.com.np/paper/",
         "colab": "https://colab.research.google.com/github/Prasha0x0/gcn-cora.prashansa.com.np/blob/main/notebooks/cora.ipynb"
       },
-      "alt": "A brass finder centres on the corrected paper. Three branches reach its immediate neighbours and divide across a second ring.",
+      "alt": "A circular brass finder frames a paper and two branching rings of citation neighbours against a midnight sky.",
       "limits": "The classification results describe one public split of Cora, a small, older citation graph."
     },
     {
@@ -282,6 +283,45 @@
       },
       "alt": "White exam slips lie on two banks of wooden desks. Red strokes cross the centre aisle. A brass accuracy dial sits beside the split lever.",
       "limits": "IDs group rewordings in one English brand and game dataset. Different IDs can share text and the browser probabilities are uncalibrated."
+    },
+    {
+      "slug": "nepali-sentiment",
+      "title": "What stays after a word?",
+      "tagline": "Follow a Nepali sentence through a letterpress, then test your own words.",
+      "summary": "I traced the memory of four recurrent networks as they read Nepali. Follow the contours left by each word, see which labels clear their cutoffs, and try your own sentence privately. The evidence compares the saved checkpoints with two baselines on public masked text.",
+      "facts": [
+        {
+          "label": "TF-IDF macro F1 · public masked test",
+          "value": "0.700",
+          "source": "results/study.json#baseline.metrics.Macro F1"
+        },
+        {
+          "label": "GRU macro F1 · public masked test",
+          "value": "0.666",
+          "source": "results/study.json#saved.GRU.metrics.Macro F1"
+        },
+        {
+          "label": "All labels macro F1 · public masked test",
+          "value": "0.630",
+          "source": "results/study.json#rules.Baseline: all labels.Macro F1"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "scikit-learn",
+        "TypeScript",
+        "three.js",
+        "Astro"
+      ],
+      "links": {
+        "site": "https://nepali-sentiment.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/nepali-sentiment.prashansa.com.np",
+        "lab": "https://nepali-sentiment.prashansa.com.np/lab/",
+        "paper": "https://nepali-sentiment.prashansa.com.np/paper/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/nepali-sentiment.prashansa.com.np/blob/main/notebooks/train.ipynb"
+      },
+      "alt": "Five bands of fine bronze and teal contours spread across the bed of a letterpress. The middle pair shows the two directions of the Bi-LSTM.",
+      "limits": "The public masked test comments come from one source, and the model scores are uncalibrated."
     }
   ]
 }
