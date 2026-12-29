@@ -132,7 +132,7 @@
       "summary": "I built a reader for vehicle, boat and equipment plates. Follow one invented identifier through the published engine, then change a character to see how the check digit responds.",
       "facts": [
         {
-          "label": "Frozen test exact · 156 photos, 1,769 MB",
+          "label": "Exact outcomes incl. abstentions · 1,769 MB",
           "value": "69.9%",
           "source": "docs/SCORES.md"
         },
@@ -171,19 +171,19 @@
       "summary": "Follow three photographed handshapes and see how a small network reads L. In the lab, try a sample crop, a file or your camera and see the real model’s responses. The project compares a random split with tests on held-out hands.",
       "facts": [
         {
-          "label": "Random split, saved MyArch",
-          "value": "318 of 378",
-          "source": "results/random-split.json"
+          "label": "my own photos read after fine-tuning, 0 before",
+          "value": "46 of 51",
+          "source": "results/own-crops.json"
         },
         {
-          "label": "Held-out hands, equal-hand mean",
-          "value": "78.14%",
+          "label": "On held-out hands, equal-hand mean",
+          "value": "78.1%",
           "source": "results/held-hands.json"
         },
         {
-          "label": "Fine-tuned MyArch on owner crops",
-          "value": "46 of 51",
-          "source": "results/own-crops.json"
+          "label": "Random split, saved MyArch",
+          "value": "318 of 378",
+          "source": "results/random-split.json"
         }
       ],
       "stack": [
@@ -242,6 +242,46 @@
       },
       "alt": "A brass finder centres on the corrected paper. Three branches reach its immediate neighbours and divide across a second ring.",
       "limits": "The classification results describe one public split of Cora, a small, older citation graph."
+    },
+    {
+      "slug": "twitter-sentiment",
+      "title": "Who saw the answer key?",
+      "tagline": "Move the split lever and watch reworded tweets cross an examination hall.",
+      "summary": "I gave the same classifier two exams. In one, rewordings of a training tweet could turn up on the test. In the other, each family stayed together. Follow a red mark across the aisle, move the lever, then try a sentence with the local sentiment model.",
+      "facts": [
+        {
+          "label": "Grouped-ID SVM test accuracy",
+          "value": "55.35%",
+          "source": "results/metrics.json#lever/6/accuracy"
+        },
+        {
+          "label": "Shuffled-row test accuracy, same SVM",
+          "value": "89.98%",
+          "source": "results/metrics.json#lever/0/accuracy"
+        },
+        {
+          "label": "Shuffled test rows with training siblings",
+          "value": "14,690 / 14,724",
+          "source": "results/metrics.json#lever/0"
+        }
+      ],
+      "stack": [
+        "scikit-learn",
+        "TF-IDF",
+        "Python",
+        "three.js",
+        "Astro",
+        "TypeScript"
+      ],
+      "links": {
+        "site": "https://twitter-sentiment.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/twitter-sentiment-analysis",
+        "lab": "https://twitter-sentiment.prashansa.com.np/lab/",
+        "paper": "https://twitter-sentiment.prashansa.com.np/paper/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/twitter-sentiment-analysis/blob/main/notebooks/splits.ipynb"
+      },
+      "alt": "White exam slips lie on two banks of wooden desks. Red strokes cross the centre aisle. A brass accuracy dial sits beside the split lever.",
+      "limits": "IDs group rewordings in one English brand and game dataset. Different IDs can share text and the browser probabilities are uncalibrated."
     }
   ]
 }
