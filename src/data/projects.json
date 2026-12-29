@@ -45,6 +45,43 @@
       "limits": "The dress scores come from automated ratings and still need review by someone who knows the garments."
     },
     {
+      "slug": "robolab",
+      "title": "RoboLab",
+      "tagline": "Drive a simulated rover and follow its sensor readings into a dataset.",
+      "summary": "Steer a four-wheel rover through an obstacle track or furnished apartment. Watch four range sensors fan out in the opening film, then explore the onboard camera, depth returns and matching telemetry in recorded drives.",
+      "facts": [
+        {
+          "label": "Range sensors",
+          "value": "4",
+          "source": "docs/architecture.md"
+        },
+        {
+          "label": "Recorded camera frames",
+          "value": "29",
+          "source": "data/sample/index.json"
+        },
+        {
+          "label": "Telemetry columns",
+          "value": "119",
+          "source": "data/sample/data.csv"
+        }
+      ],
+      "stack": [
+        "Astro",
+        "Three.js",
+        "Rapier",
+        "Vite"
+      ],
+      "links": {
+        "site": "https://robolab.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/robolab.prashansa.com.np",
+        "lab": "https://robolab.prashansa.com.np/lab/",
+        "paper": "https://robolab.prashansa.com.np/paper/"
+      },
+      "alt": "A four-wheel rover casts fans of yellow and pale-blue range rays across a painted obstacle track.",
+      "limits": "Distances, noise and motor currents are simulated and have yet to be validated against hardware."
+    },
+    {
       "slug": "pustak",
       "title": "Pustak",
       "tagline": "Find your next book from a shelf you already love.",
