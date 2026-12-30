@@ -11,6 +11,7 @@ I’ve laid out my machine learning projects as a deck of cels on an animator’
 - I gave each project a slide with a real picture or a short loop, three facts, its limits, and links to the site, the code and the paper.
 - I saved the last cel for you. Draw on it, take a new sheet, then flip through your drawings. You can save your film as a GIF. Your drawings stay in your browser.
 - Press `O` to see all the projects on one exposure sheet.
+- Press Print to get a cover, the exposure sheet and one wide slide for each project. Each slide shows the final scene, four moments of the film, every address in full, and the commit of the project’s repo.
 - I drew a bouncing ball. Each slide has one drawing of it. You’ll see it in the opening, in the navigation and on the exposure sheet. Drag along the navigation to flip through the stack.
 - I kept the same words and pictures for phones, print, and browsers without scripts or WebGL.
 
@@ -45,11 +46,18 @@ I use `npm run verify` to run the tests, build the site, and check types and lin
    - `card.json` with `slug`, `title`, `tagline` (90 characters or less), `summary` (60 words or less), `facts` (3 items with `label`, `value`, `source`), `stack`, `links`, `alt` and `limits`
    - `poster.webp`, 1600 x 1000
    - `loop.mp4`, 960 x 600, H.264, 2 MB or less (optional)
+   - `loop.webp`, the same film as an animated picture (optional, for the strip of film on the printed slides)
 2. Add the slug to `src/data/order.json`. I use this list to order the deck.
 3. Run the import with the folder that holds all the card folders.
 
    ```sh
    npm run import -- path/to/cards
+   ```
+
+4. Write down the newest commit of each project for the printed slides. This needs the GitHub command line tool with a login.
+
+   ```sh
+   npm run stamps
    ```
 
 The import checks every field, picture and link. If a card is invalid, the import stops before writing anything. It skips projects with dead links. It writes `src/data/projects.json` and `src/data/media/`.

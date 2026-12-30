@@ -48,7 +48,7 @@ export const draw = {
   pencils: 'Pencil',
   inks: ['Graphite', 'Blue', 'Red', 'Rubber'],
   add: 'New sheet',
-  earlier: 'Prior sheet',
+  earlier: 'Previous sheet',
   later: 'Next sheet',
   undo: 'Undo',
   remove: 'Remove sheet',
