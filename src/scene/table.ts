@@ -81,10 +81,11 @@ function label(text: string): CanvasTexture {
   const fits = (line: string) => pen.measureText(line).width <= room;
   if (fits(title)) pen.fillText(title, 556, 55);
   else {
-    // A long name gets two lines, cut after a hyphen or a space where they are most alike. Then the letters shrink until both fit.
+    // A long name gets narrow letters. A very long one gets two lines, cut after a hyphen or a space where they are most alike.
     const cuts = [...title.matchAll(/[ -]/g)].map(({ index }) => [title.slice(0, index + 1).trimEnd(), title.slice(index + 1)] as const);
+    const one = [24, 25, 26, 27, 28, 29, 30, 31].reverse().find((size) => { pen.font = `500 condensed ${size}px Archivo, "Arial Narrow", sans-serif`; return fits(title); });
     const longest = (pair: readonly string[]) => Math.max(...pair.map((line) => pen.measureText(line).width));
-    const lines = cuts.length ? cuts.reduce((best, pair) => (longest(pair) < longest(best) ? pair : best)) : [title];
+    const lines = !one && cuts.length ? cuts.reduce((best, pair) => (longest(pair) < longest(best) ? pair : best)) : [title];
     for (let size = 31; size >= 20; size--) {
       pen.font = `500 condensed ${size}px Archivo, "Arial Narrow", sans-serif`;
       if (longest(lines) <= room) break;

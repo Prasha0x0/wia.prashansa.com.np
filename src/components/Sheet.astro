@@ -3,7 +3,7 @@
 import { card, columns, labels, sheet, shortLinks, slides } from '../data/copy.ts';
 import { away } from '../lib/away.ts';
 import { day } from '../lib/day.ts';
-import type { Cel } from '../lib/deck.ts';
+import { type Cel, sources } from '../lib/deck.ts';
 import BallMark from './BallMark.astro';
 interface Props { cels: Cel[]; last: number }
 const { cels, last } = Astro.props;
@@ -33,7 +33,7 @@ const two = (v: number) => String(v).padStart(2, '0');
             <tr role="row" data-row={cel.slug}>
               <td role="cell" class="number">{two(cel.rank)}</td>
               <th role="rowheader" scope="row"><a href={`#${cel.slug}`}>{cel.title}</a><small class="name">{cel.name}</small></th>
-              <td role="cell" class="fact"><b>{cel.facts[0]!.value}</b> <span>{cel.facts[0]!.label}</span><small>{card.sources} {[...new Set(cel.facts.map((fact) => fact.source))].join(', ')}</small></td>
+              <td role="cell" class="fact"><b>{cel.facts[0]!.value}</b> <span>{cel.facts[0]!.label}</span><small>{card.sources} {sources(cel)}</small></td>
               <td role="cell" class="action"><BallMark index={cel.rank} last={last} kind="row" /></td>
               <td role="cell" class="out">
                 <ul role="list">

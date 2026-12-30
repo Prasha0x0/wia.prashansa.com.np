@@ -204,7 +204,7 @@ html.js[data-present] .slide .card { padding-bottom: var(--pad); }
   html.js .opening-tools, html.js .loop-toggle { z-index: 5; }
   #open-sheet { display: none; }
   .timing, .bar-tools { display: none; }
-  .place { display: inline-flex; flex: 1; border-color: transparent; font-stretch: 90%; overflow: hidden; }
+  .place { display: inline-flex; flex: 1; font-stretch: 90%; overflow: hidden; }
   .step { min-width: 84px; }
   html.js main::before { inset: calc(var(--head) + 6px) -12px auto; height: calc(100vw * .82); max-height: 46svh; border-radius: 10px; }
 }

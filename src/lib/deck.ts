@@ -62,6 +62,9 @@ export function projectName(slug: string, repo?: string): string {
   return name.includes('.') ? slug : name;
 }
 
+/** The files behind the three facts. The place inside a file is only for the import. */
+export const sources = (cel: Project): string => [...new Set(cel.facts.map((fact) => fact.source.split('#')[0]))].join(', ');
+
 export const sample: boolean = data.sample;
 
 let deck: Promise<Cel[]> | undefined;

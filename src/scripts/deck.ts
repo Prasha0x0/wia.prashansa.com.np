@@ -123,7 +123,7 @@ $('next').addEventListener('click', () => go(index + 1));
 
 /* ---- The exposure sheet ---- */
 /** Pictures of slides that nobody opened are not loaded yet. Paper needs them. With time to wait, it gets the large ones. */
-async function allPictures(large: boolean): Promise<void> {
+async function allPictures(large: boolean): Promise<boolean> {
   const images = [...document.querySelectorAll<HTMLImageElement>('.window img')];
   for (const image of images) {
     image.loading = 'eager';
@@ -132,6 +132,13 @@ async function allPictures(large: boolean): Promise<void> {
     image.src = image.dataset.paper;
   }
   await Promise.allSettled(images.map((image) => image.decode()));
+  // A picture that did not arrive is asked for one more time, so that no slide has a hole.
+  const again = images.filter((image) => !image.naturalWidth);
+  await Promise.allSettled(again.map((image) => {
+    image.src = `${image.src.split('?')[0]}?again`;
+    return image.decode();
+  }));
+  return images.every((image) => image.naturalWidth > 0);
 }
 function openSheet(): void {
   if (sheet.open) return;
@@ -153,9 +160,10 @@ sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.c
 const printers = [...document.querySelectorAll<HTMLButtonElement>('[data-print]')];
 for (const button of printers) button.addEventListener('click', async () => {
   for (const one of printers) one.disabled = true;
-  await allPictures(true);
+  const whole = await allPictures(true);
   for (const one of printers) one.disabled = false;
-  window.print();
+  if (whole) window.print();
+  else { $('live').textContent = labels.printFailed; button.textContent = labels.printFailed; }
 });
 addEventListener('beforeprint', () => {
   const line = document.querySelector<HTMLElement>('[data-printed]')!;

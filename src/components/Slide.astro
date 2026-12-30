@@ -1,7 +1,7 @@
 ---
 import { buttons, card, labels, slides } from '../data/copy.ts';
 import { away } from '../lib/away.ts';
-import { type Cel, sample } from '../lib/deck.ts';
+import { type Cel, sample, sources } from '../lib/deck.ts';
 import { day } from '../lib/day.ts';
 import Window from './Window.astro';
 interface Props { cel: Cel; total: number }
@@ -26,7 +26,7 @@ const links = Object.entries(cel.links);
     <div class="notes">
       <p><b>{card.limits}</b> {cel.limits}</p>
       <p><b>{card.stack}</b> {cel.stack.join(', ')}.</p>
-      <p class="print-only"><b>{card.sources}</b> {[...new Set(cel.facts.map((fact) => fact.source))].join(', ')}</p>
+      <p class="print-only"><b>{card.sources}</b> {sources(cel)}</p>
     </div>
     <ul class="links" role="list">
       {links.map(([name, url], i) => (

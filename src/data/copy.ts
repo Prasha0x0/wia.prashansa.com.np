@@ -95,6 +95,7 @@ export const labels = {
   skip: 'Skip to the cel',
   showcase: 'Showcase',
   print: 'Print',
+  printFailed: 'A picture did not load. Press Print again.',
   // After the words of a link that leaves this page. Only a screen reader says it.
   newPage: ', opens in a new page',
   sheet: 'Exposure sheet',

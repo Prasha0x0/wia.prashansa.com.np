@@ -118,7 +118,8 @@ void main() {
     vec3 paper = vec3(.97, .845, .64) * through * (.94 + .06 * noise(vP * 300.) + .05 * noise(vP * vec2(30., 150.))) * mix(.10, 1., uLamp);
     paper = mix(paper, pencil * mix(.2, 1., uLamp), onion * .46);
     float label = texture2D(uLabel, vec2(r.x / 1.84 + .5, r.y / .19 + .5)).a;
-    paper = mix(paper, dark, label * .86);
+    // Only the front cel is named. The strip of the next one is half hidden, and half a name looks like a fault.
+    paper = mix(paper, dark, label * .86 * (1. - onion));
     paper *= mix(.55, 1., smoothstep(0., .012, hole));
     // Deeper in the stack the lamp shines through the strips.
     c = over(c, paper, mix(.97, .62, onion));
