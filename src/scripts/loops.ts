@@ -10,11 +10,11 @@ export class Loops {
   private readonly windows: HTMLElement[];
   private readonly stage: Stage;
 
-  constructor(windows: HTMLElement[], stage: Stage, still: boolean) {
+  constructor(windows: HTMLElement[], stage: Stage) {
     this.windows = windows;
     this.stage = stage;
-    // Reduced motion and data saving: the reader starts the film.
-    this.paused = still || Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    // With data saving the reader starts the film.
+    this.paused = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
     windows.forEach((el, index) => {
       el.querySelector('[data-loop-toggle]')?.addEventListener('click', () => {
         const plays = this.now?.index === index && !this.now.video.paused;

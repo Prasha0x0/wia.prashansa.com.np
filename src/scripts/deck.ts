@@ -17,14 +17,12 @@ const windows = slides.map((slide) => slide.querySelector<HTMLElement>('[data-wi
 const stops = [...document.querySelectorAll<HTMLAnchorElement>('[data-stop]')];
 const last = slides.length - 1;
 const sheet = $<HTMLDialogElement>('sheet');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const query = new URLSearchParams(location.search);
 const pageTitle = document.title;
 
 const stage = new Stage(windows);
-stage.calm = reduced.matches;
-const loops = new Loops(windows, stage, reduced.matches);
-reduced.addEventListener('change', () => { stage.calm = reduced.matches; });
+// The owner wants the deck to move for everybody, also when the system asks for less motion. Each film and the opening have a pause button.
+const loops = new Loops(windows, stage);
 
 const find = (hash: string) => slides.findIndex((slide) => `#${slide.id}` === hash);
 let index = Math.max(0, find(location.hash));
@@ -77,7 +75,7 @@ function go(target: number, { jump = false, focus = false } = {}): void {
   // A quick run through the deck does not load every film on the way.
   loops.hold();
   clearTimeout(settle);
-  const wait = stage.live && !stage.calm ? STEP + 100 : 250;
+  const wait = stage.live ? STEP + 100 : 250;
   restAt = performance.now() + wait;
   settle = window.setTimeout(() => loops.show(index), wait);
 }
@@ -366,7 +364,7 @@ paperWord();
 const tools = document.querySelector<HTMLElement>('[data-opening-tools]')!;
 const pause = $('opening-pause'), skip = $('opening-skip'), again = $('opening-again');
 stage.onOpening = (state) => {
-  tools.hidden = !stage.live || reduced.matches;
+  tools.hidden = !stage.live;
   pause.textContent = state === 'pause' ? labels.goOn : labels.pause;
   const inside = tools.contains(document.activeElement);
   pause.hidden = skip.hidden = state === 'end';
@@ -394,7 +392,7 @@ void pageIsReady.then(async () => {
   if (live) {
     // The reader can have moved while the scene was loading.
     stage.place(index);
-    const open = index === 0 && !sheet.open && !seen && !shots && !reduced.matches;
+    const open = index === 0 && !sheet.open && !seen && !shots;
     if (open) { stage.openAt(0, true); store.set('table-opening', 'seen', 'sessionStorage'); } else stage.onOpening('end');
     stage.reveal();
   }

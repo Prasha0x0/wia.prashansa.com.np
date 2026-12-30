@@ -35,11 +35,9 @@ html:not(.js) .sheet { display: block; position: static; width: auto; max-width:
 
 html.js .sheet { width: min(1200px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); margin: auto; overflow-y: auto; overscroll-behavior: contain; }
 .sheet::backdrop { background: rgb(18 20 23 / .74); }
-@media (prefers-reduced-motion: no-preference) {
-  html.js .sheet[open] { animation: lay .42s var(--ease); }
-  /* No fade here. On a slow device the sheet must be readable from the first frame. */
-  @keyframes lay { from { transform: translateY(46px) rotate(-.7deg); } }
-}
+html.js .sheet[open] { animation: lay .42s var(--ease); }
+/* No fade here. On a slow device the sheet must be readable from the first frame. */
+@keyframes lay { from { transform: translateY(46px) rotate(-.7deg); } }
 
 @media screen and (max-width: 719px) {
   .sheet thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

@@ -153,14 +153,13 @@ async function deck(browser, origin) {
     assert.deepEqual(await playing(), [], 'The pause also counts for the next slide');
     assert.ok(await page.locator('video').count() <= 1);
   }));
-  await check('reduced motion: no opening, no film by itself', () => visit(browser, origin, { ...devices.desktop, reducedMotion: 'reduce' }, async (page) => {
-    await page.goto(`${origin}/?gl=software#${first}`);
-    await page.waitForFunction(() => document.documentElement.dataset.ready === 'scene', null, { timeout: 120_000 });
-    await page.waitForTimeout(500);
-    assert.equal(await page.evaluate(() => [...document.querySelectorAll('video')].some((video) => !video.paused)), false);
-    await page.keyboard.press('ArrowLeft');
-    await settled(page);
-    assert.equal(await page.locator('[data-opening-tools]').isVisible(), false);
+  await check('the opening and the films also play when the system asks for less motion', () => visit(browser, origin, { ...devices.desktop, reducedMotion: 'reduce' }, async (page) => {
+    await page.goto(`${origin}/?gl=off#${first}`);
+    await page.waitForFunction(() => [...document.querySelectorAll('video')].some((video) => !video.paused && video.currentTime > 0), null, { timeout: 30_000 });
+    assert.ok(await page.locator(`#${first} [data-loop-toggle]`).isVisible(), 'The film can be paused');
+    await page.goto('about:blank');
+    await page.goto(`${origin}/?gl=software`);
+    await page.locator('#opening-pause').waitFor({ timeout: 120_000 });
   }));
   await check('the opening plays, stops, goes on and ends with skip', () => visit(browser, origin, devices.desktop, async (page) => {
     await page.goto(`${origin}/?gl=software`);

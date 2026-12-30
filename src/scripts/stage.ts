@@ -73,7 +73,6 @@ export class Stage {
     addEventListener('resize', () => this.measure());
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       addEventListener('pointermove', (event) => {
-        if (this.calm) return;
         this.aim = { x: (event.clientX / innerWidth) * 2 - 1, y: (event.clientY / innerHeight) * 2 - 1 };
         this.ask();
       }, { passive: true });
@@ -86,9 +85,6 @@ export class Stage {
     return true;
   }
 
-  /** Reduced motion: no camera, no lift, only a fade. */
-  calm = false;
-
   /** Called with false when the cels begin to move and with true when they lie still. */
   onRest: (rest: boolean) => void = () => {};
   private resting = true;
@@ -98,7 +94,7 @@ export class Stage {
 
   evening(on: boolean): void {
     this.nightAim = on ? 1 : 0;
-    if (!this.live || this.calm) this.night = this.nightAim;
+    if (!this.live) this.night = this.nightAim;
     this.ask();
   }
 
@@ -211,17 +207,6 @@ export class Stage {
     if (!this.table) return;
     if (this.opening !== null) this.endOpening();
     this.table.want(index);
-    if (this.calm) {
-      this.move = null;
-      root.dataset.fade = '';
-      await new Promise((resolve) => setTimeout(resolve, 170));
-      this.p = index;
-      this.paint(performance.now());
-      await frame();
-      delete root.dataset.fade;
-      this.ask();
-      return;
-    }
     this.move = { from: this.p, to: index, start: performance.now(), time: moveTime(index - this.p) };
     if (index !== this.p) this.rest(false);
     this.before = 0;
@@ -238,7 +223,6 @@ export class Stage {
 
   /** The stack follows a finger. */
   drag(p: number): void {
-    if (this.calm) return;
     this.move = null;
     this.p = p;
     this.ask();
