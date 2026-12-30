@@ -238,6 +238,44 @@
       "limits": "No historian, official or native speaker of Nepali has reviewed the facts or the questions yet."
     },
     {
+      "slug": "breast-cancer",
+      "title": "Where fourteen models disagree",
+      "tagline": "Follow one sample through a seven-to-seven vote, then explore the other 568.",
+      "summary": "Study project, not for medical use. I compared fourteen models on the Wisconsin dataset. All fourteen agreed on 495 samples in descriptive folds. Three of those unanimous predictions differed from the recorded class. The atlas shows each vote beside the measurements.",
+      "facts": [
+        {
+          "label": "All fourteen models agreed",
+          "value": "495 of 569",
+          "source": "results/summary.json"
+        },
+        {
+          "label": "Unanimous predictions matching the record",
+          "value": "492 of 495",
+          "source": "results/summary.json"
+        },
+        {
+          "label": "Samples with split votes",
+          "value": "74",
+          "source": "results/summary.json"
+        }
+      ],
+      "stack": [
+        "scikit-learn",
+        "Python",
+        "three.js",
+        "Astro"
+      ],
+      "links": {
+        "site": "https://breast-cancer.prashansa.com.np/",
+        "repo": "https://github.com/Prasha0x0/breast-cancer.prashansa.com.np",
+        "lab": "https://breast-cancer.prashansa.com.np/lab/",
+        "paper": "https://breast-cancer.prashansa.com.np/paper/",
+        "colab": "https://colab.research.google.com/github/Prasha0x0/breast-cancer.prashansa.com.np/blob/main/notebooks/breast-cancer.ipynb"
+      },
+      "alt": "A fan of glass slides shows fourteen votes for sample 213 on a light table.",
+      "limits": "Study project, not for medical use."
+    },
+    {
       "slug": "pustak",
       "title": "Pustak",
       "tagline": "Find your next book from a shelf you already love.",
