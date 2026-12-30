@@ -308,7 +308,7 @@ async function plain(browser, origin) {
         assert.ok(words.includes(text.replace(/\s+/g, ' ')), `${project.slug}: "${text}" is missing`);
       }
       for (const url of Object.values(project.links)) assert.equal(await page.locator(`#${project.slug} a[href="${url}"]`).count(), 1, url);
-      assert.ok(await page.locator(`#${project.slug} img`).isVisible());
+      assert.ok(await page.locator(`#${project.slug} .cel img`).isVisible());
     }
     assert.ok(await page.locator('#sheet').isVisible());
     assert.ok(words.includes(start.personal));
@@ -330,14 +330,15 @@ async function plain(browser, origin) {
 
 async function print(browser, origin) {
   for (const javaScriptEnabled of [true, false]) {
-    await check(`print ${javaScriptEnabled ? 'with' : 'without'} scripts: the sheet and one page for each project`, async () => {
+    await check(`print ${javaScriptEnabled ? 'with' : 'without'} scripts: the cover, the sheet and one slide for each project`, async () => {
       const context = await browser.newContext({ ...devices.desktop, javaScriptEnabled });
       const page = await context.newPage();
       await page.goto(`${origin}/?gl=off`, { waitUntil: 'networkidle' });
       const file = path.join(reports, `print-${javaScriptEnabled ? 'deck' : 'plain'}.pdf`);
       const pdf = await PDFDocument.load(await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true }));
       await context.close();
-      assert.equal(pdf.getPageCount(), projects.length + 1);
+      assert.equal(pdf.getPageCount(), projects.length + 2);
+      for (const slide of pdf.getPages()) assert.ok(Math.abs(slide.getWidth() / slide.getHeight() - 297 / 167) < 0.01, 'a slide is wide');
     });
   }
 }

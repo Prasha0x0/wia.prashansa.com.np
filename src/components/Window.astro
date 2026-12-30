@@ -7,20 +7,23 @@ interface Props {
   srcset?: string;
   small: string;
   large: string;
+  paper?: string;
   loop?: string | null;
   title: string;
   label: string;
   first?: boolean;
 }
-const { alt, src, srcset, small, large, loop = null, title, label, first = false } = Astro.props;
+const [mark, name = ''] = Astro.props.label.split(/\s{2,}/);
+const { alt, src, srcset, small, large, paper, loop = null, title, label, first = false } = Astro.props;
 ---
 <figure class="window" data-window data-small={small} data-large={large} data-loop={loop} data-label={label}>
   <div class="cel">
-    <img src={src} srcset={srcset} sizes={srcset ? '(min-width: 900px) 48vw, 94vw' : undefined} alt={alt} width="1600" height="1000"
+    <img src={src} srcset={srcset} sizes={srcset ? '(min-width: 900px) 48vw, 94vw' : undefined} alt={alt} width="1600" height="1000" data-paper={paper}
       loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" />
     <svg class="strip" viewBox="0 0 184 19" aria-hidden="true" focusable="false">
       <path fill-rule="evenodd" d="M0 0H184V19H0ZM92 6A3.5 3.5 0 1 0 92 13A3.5 3.5 0 1 0 92 6ZM30 7H42A2.5 2.5 0 0 1 42 12H30A2.5 2.5 0 0 1 30 7ZM142 7H154A2.5 2.5 0 0 1 154 12H142A2.5 2.5 0 0 1 142 7Z" />
     </svg>
+    <span class="marks" aria-hidden="true"><span>{mark}</span><span>{name}</span></span>
   </div>
   {loop && (
     <button class="tool loop-toggle js-only" type="button" data-loop-toggle hidden>

@@ -81,19 +81,15 @@ function label(text: string): CanvasTexture {
   const fits = (line: string) => pen.measureText(line).width <= room;
   if (fits(title)) pen.fillText(title, 556, 55);
   else {
-    // A long title gets two small lines. What is still too long ends with three dots.
-    pen.font = '500 condensed 29px Archivo, "Arial Narrow", sans-serif';
-    const lines = [''];
-    for (const word of title.split(' ')) {
-      const longer = `${lines.at(-1)} ${word}`.trim();
-      if (fits(longer) || !lines.at(-1)) lines[lines.length - 1] = longer; else lines.push(word);
+    // A long name gets two lines, cut after a hyphen or a space where they are most alike. Then the letters shrink until both fit.
+    const cuts = [...title.matchAll(/[ -]/g)].map(({ index }) => [title.slice(0, index + 1).trimEnd(), title.slice(index + 1)] as const);
+    const longest = (pair: readonly string[]) => Math.max(...pair.map((line) => pen.measureText(line).width));
+    const lines = cuts.length ? cuts.reduce((best, pair) => (longest(pair) < longest(best) ? pair : best)) : [title];
+    for (let size = 31; size >= 20; size--) {
+      pen.font = `500 condensed ${size}px Archivo, "Arial Narrow", sans-serif`;
+      if (longest(lines) <= room) break;
     }
-    const second = lines.slice(1).join(' ');
-    let end = second;
-    while (end && !fits(end === second ? end : `${end}…`)) end = end.slice(0, -1);
-    if (end !== second) end = `${end.replace(/[\s,.]+$/, '')}…`;
-    pen.fillText(lines[0]!, 556, end ? 38 : 55, room);
-    if (end) pen.fillText(end, 556, 72);
+    lines.forEach((line, i) => pen.fillText(line, 556, lines.length === 1 ? 55 : 38 + 34 * i, room));
   }
   const texture = new CanvasTexture(canvas);
   texture.minFilter = LinearMipmapLinearFilter;

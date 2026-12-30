@@ -122,10 +122,15 @@ $('back').addEventListener('click', () => go(index - 1));
 $('next').addEventListener('click', () => go(index + 1));
 
 /* ---- The exposure sheet ---- */
-/** Pictures of slides that nobody opened are not loaded yet. Paper needs them. */
-async function allPictures(): Promise<void> {
+/** Pictures of slides that nobody opened are not loaded yet. Paper needs them. With time to wait, it gets the large ones. */
+async function allPictures(large: boolean): Promise<void> {
   const images = [...document.querySelectorAll<HTMLImageElement>('.window img')];
-  for (const image of images) image.loading = 'eager';
+  for (const image of images) {
+    image.loading = 'eager';
+    if (!large || !image.dataset.paper) continue;
+    image.removeAttribute('srcset');
+    image.src = image.dataset.paper;
+  }
   await Promise.allSettled(images.map((image) => image.decode()));
 }
 function openSheet(): void {
@@ -145,13 +150,18 @@ sheet.addEventListener('close', () => {
   settle = window.setTimeout(() => loops.show(index), Math.max(300, restAt - performance.now()));
 });
 sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
-$('print').addEventListener('click', async () => {
-  $<HTMLButtonElement>('print').disabled = true;
-  await allPictures();
-  $<HTMLButtonElement>('print').disabled = false;
+const printers = [...document.querySelectorAll<HTMLButtonElement>('[data-print]')];
+for (const button of printers) button.addEventListener('click', async () => {
+  for (const one of printers) one.disabled = true;
+  await allPictures(true);
+  for (const one of printers) one.disabled = false;
   window.print();
 });
-addEventListener('beforeprint', () => { void allPictures(); });
+addEventListener('beforeprint', () => {
+  const line = document.querySelector<HTMLElement>('[data-printed]')!;
+  line.textContent = line.dataset.printed!.replace('#', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+  void allPictures(false);
+});
 const letterBox = $<HTMLInputElement>('letters');
 letterBox.checked = letters;
 letterBox.addEventListener('change', () => { letters = letterBox.checked; store.set('table-letters', letters ? 'on' : 'off'); });
@@ -335,7 +345,7 @@ const paper = $('paper-toggle');
 const dark = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.paper ? root.dataset.paper === 'dark' : dark.matches);
 // With dark paper it is evening: the lamp is lower, and the light of the window comes in.
-const paperWord = () => { stage.evening(isDark()); paper.textContent = isDark() ? labels.lightPaper : labels.darkPaper; };
+const paperWord = () => { stage.evening(isDark()); paper.querySelector('[data-paper-word]')!.textContent = isDark() ? labels.light : labels.dark; };
 paper.addEventListener('click', () => {
   root.dataset.paper = isDark() ? 'light' : 'dark';
   store.set('table-paper', root.dataset.paper);

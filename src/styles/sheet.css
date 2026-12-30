@@ -12,6 +12,7 @@
 .sheet tbody th { width: 25%; font: 480 1.12rem/1.2 var(--display); }
 .sheet tbody th a { display: block; padding: 4px 0; color: var(--ink); text-decoration-color: var(--rule); }
 .sheet tbody th a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.sheet .name { display: block; margin-top: -2px; padding-bottom: 3px; color: var(--muted); font: 500 var(--micro)/1.2 var(--font); font-stretch: 88%; }
 .sheet .fact small { display: block; color: var(--muted); font-size: var(--micro); line-height: 1.25; overflow-wrap: anywhere; }
 .sheet .fact b { color: var(--ink); font-weight: 640; }
 .sheet .action { width: 132px; padding-inline: 6px; }

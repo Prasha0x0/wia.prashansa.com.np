@@ -2,7 +2,8 @@
 //
 //   node scripts/import-cards.mjs <cards-folder>
 //
-// <cards-folder>/<slug>/ holds card.json, poster.webp and, when there is one, loop.mp4.
+// <cards-folder>/<slug>/ holds card.json, poster.webp and, when there are any, loop.mp4 and loop.webp.
+// Four moments of loop.webp become frames.jpg, the strip of film on the printed slides.
 // The order comes from src/data/order.json. A slug without a card is left out. A project with a dead link is left out.
 // A wrong or incomplete card stops the import, and nothing is written.
 //
@@ -13,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { readCard, readMedia } from './lib/cards.mjs';
+import { filmStrip } from './lib/strip.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -72,10 +74,11 @@ export async function importCards({ cards, order, out, samples = false, network 
     const checked = readCard(slug, raw);
     const poster = await optional(path.join(dir, 'poster.webp'));
     const loop = await optional(path.join(dir, 'loop.mp4'));
+    const moving = await optional(path.join(dir, 'loop.webp'));
     const media = readMedia(slug, { poster, loop });
     faults.push(...checked.faults, ...media.faults);
     notes.push(...media.notes);
-    if (checked.card && !media.faults.length) ready.push({ card: checked.card, poster, loop });
+    if (checked.card && !media.faults.length) ready.push({ card: checked.card, poster, loop, moving });
   }
   if (faults.length) throw new Error(`The import stopped. Nothing was written.\n  ${faults.join('\n  ')}`);
 
@@ -98,10 +101,12 @@ export async function importCards({ cards, order, out, samples = false, network 
   const next = `${media}.next`;
   await rm(next, { recursive: true, force: true });
   await mkdir(next, { recursive: true });
-  for (const { card, poster, loop } of live) {
+  for (const { card, poster, loop, moving } of live) {
     await mkdir(path.join(next, card.slug));
     await writeFile(path.join(next, card.slug, 'poster.webp'), poster);
     if (loop) await writeFile(path.join(next, card.slug, 'loop.mp4'), loop);
+    const strip = moving && await filmStrip(moving);
+    if (strip) await writeFile(path.join(next, card.slug, 'frames.jpg'), strip);
   }
   await rm(media, { recursive: true, force: true });
   await rename(next, media);

@@ -10,6 +10,7 @@ export const site = {
 
 export const links = {
   portfolio: 'https://prashansa.com.np/',
+  work: 'https://prashansa.com.np/#work',
   github: 'https://github.com/Prasha0x0',
   email: 'prashansatuladhar@gmail.com',
   wia: 'https://www.wianepal.org/',
@@ -73,7 +74,7 @@ export const sheet = {
   intro: 'Animators give each drawing a row. I’ve given each project one here.',
   back: 'Back to the cels',
   empty: 'No cels on the table yet. The first projects are on their way.',
-  print: 'Print one page per project',
+  print: 'Print the slides',
   letters: 'Letter shortcuts',
   caption: 'Projects in slide order, with a fact and links for each',
   keys: [
@@ -92,6 +93,10 @@ export const card = { scene: 'Scene', sceneMark: 'Sc.', of: 'of', limits: 'Limit
 /** Short words on buttons, and what a screen reader says. */
 export const labels = {
   skip: 'Skip to the cel',
+  showcase: 'Showcase',
+  print: 'Print',
+  // After the words of a link that leaves this page. Only a screen reader says it.
+  newPage: ', opens in a new page',
   sheet: 'Exposure sheet',
   phoneSheet: 'Sheet',
   openSheet: 'Open exposure sheet',
@@ -99,8 +104,10 @@ export const labels = {
   slideNav: 'Slides',
   openingCel: 'Title',
   closingCel: 'End of scene',
-  darkPaper: 'Dark paper',
-  lightPaper: 'Light paper',
+  // On a small phone only the first word shows.
+  dark: 'Dark',
+  light: 'Light',
+  paper: 'paper',
   back: 'Back',
   next: 'Next',
   present: 'Present',
@@ -118,6 +125,14 @@ export const labels = {
   playOpening: ['Play', ' the opening', ' again'],
   portfolio: 'My portfolio',
   github: 'GitHub',
+};
+
+/** Words that only the printed slides show. # is the date. */
+export const slides = {
+  printed: 'Printed from wia.prashansa.com.np on #',
+  frames: 'Four moments of the film',
+  commit: 'Commit',
+  record: 'Site and commit',
 };
 
 /** The words for shared links and search engines. */

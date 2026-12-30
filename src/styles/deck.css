@@ -4,7 +4,9 @@
 .head { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--head); padding: 0 var(--gutter); background: var(--room); border-bottom: 1px solid var(--room-line); }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; color: var(--room-ink); font: 500 1.12rem/1.1 var(--display); text-decoration: none; }
 .brand svg { flex: none; fill: none; stroke: var(--lamp); stroke-width: 1.4; }
-.head nav { display: flex; gap: var(--s-2); }
+.head nav { display: flex; flex: 1; gap: var(--s-2); }
+/* The way to the portfolio stands beside the name of this page. The tools are on the other side. */
+.head .me { margin-right: auto; }
 .head .tool { border-color: transparent; }
 .head .tool:hover { border-color: var(--room-line); }
 
@@ -14,6 +16,7 @@
 .cel img, .cel video { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #dcd3bd; }
 .cel video { position: absolute; top: 0; left: 7.5%; width: 85%; }
 .strip { width: calc(100% + 17.6%); max-width: none; margin: 4% -8.8% 0; fill: #efe6d0; }
+.marks { display: none; }
 .loop-link { display: inline-block; margin-top: var(--s-3); padding: 6px 0; color: var(--lamp); }
 
 /* The card with the words. */
@@ -97,7 +100,11 @@ html.js .strip { background: linear-gradient(#8a9198, #4b5157 60%); box-shadow: 
 html.js .cel { isolation: isolate; }
 html.js .cel, html.js main::before { transition: opacity .5s linear; }
 html.js .cel video { left: 0; width: 100%; }
-html.js .strip { position: absolute; top: 106.5%; left: 0; width: 115%; margin: 0 -7.5%; }
+html.js .strip, html.js .marks { position: absolute; top: 106.5%; left: 0; width: 115%; margin: 0 -7.5%; }
+/* The same words at the same places as on the strip of the scene. */
+html.js .marks { display: block; aspect-ratio: 184 / 19; container-type: inline-size; color: #22272a; font-weight: 500; line-height: 1; }
+.marks span { position: absolute; top: 50%; left: 26.2%; transform: translateY(-50%); font-size: 3.3cqi; white-space: nowrap; }
+.marks span + span { left: 54.3%; width: 19.6%; font-size: 2.55cqi; font-stretch: 78%; line-height: 1.15; white-space: normal; }
 /* With the scene, the picture stays in the page for readers of the text, but the cel in the scene is what you see. */
 html[data-gl='live'] .cel { opacity: 0; }
 
@@ -191,7 +198,7 @@ html.js[data-present] .slide .card { padding-bottom: var(--pad); }
   html.js .slide .card { position: relative; z-index: 4; max-width: none; max-height: none; overflow: visible; margin: calc(var(--pic) * .225) calc(-1 * var(--side)) 0; min-height: 60%; border-radius: 0; padding: 38px var(--gutter) 28px; --light: linear-gradient(var(--lit), transparent 110px); }
   /* Here the cel is as wide as the screen, and not wider. */
   html.js .cel::before { inset-inline: calc(-1 * var(--side)); }
-  html.js .strip { width: calc(100% + 2 * var(--side)); margin: 0 calc(-1 * var(--side)); }
+  html.js .strip, html.js .marks { width: calc(100% + 2 * var(--side)); margin: 0 calc(-1 * var(--side)); }
   .card > * + * { margin-top: var(--s-3); }
   html.js .slide.first h1 { font-size: 2.15rem; }
   html.js .opening-tools, html.js .loop-toggle { z-index: 5; }
@@ -201,9 +208,12 @@ html.js[data-present] .slide .card { padding-bottom: var(--pad); }
   .step { min-width: 84px; }
   html.js main::before { inset: calc(var(--head) + 6px) -12px auto; height: calc(100vw * .82); max-height: 46svh; border-radius: 10px; }
 }
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 520px) {
   .brand { gap: 9px; font-size: 1rem; }
+  .head { gap: var(--s-2); }
+  .head nav { gap: 2px; }
   .head .tool { padding-inline: 8px; }
+  .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media screen and (max-width: 359px) {
   .bar { gap: 6px; }

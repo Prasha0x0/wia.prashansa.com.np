@@ -4,8 +4,9 @@ import DrawSlide from '../components/DrawSlide.astro';
 import Sheet from '../components/Sheet.astro';
 import Slide from '../components/Slide.astro';
 import Window from '../components/Window.astro';
-import { draw, end, labels, links, site, start } from '../data/copy.ts';
+import { draw, end, labels, links, site, slides, start } from '../data/copy.ts';
 import Base from '../layouts/Base.astro';
+import { away } from '../lib/away.ts';
 import { cels as load, last } from '../lib/deck.ts';
 
 const cels = await load();
@@ -15,6 +16,7 @@ const stops = [
   { id: 'draw', name: draw.nav },
   { id: 'end', name: end.nav },
 ];
+const [first, family] = site.name.split(' ');
 const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : start.sheet;
 ---
 <Base title={`${site.title}, by ${site.name}`} description={site.description}>
@@ -23,11 +25,13 @@ const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : star
   <header class="head">
     <a class="brand" href="#start">
       <svg viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M2 3.5h7a2.5 2.5 0 0 1 0 5H2a2.5 2.5 0 0 1 0-5zM17 2a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM25 3.5h7a2.5 2.5 0 0 1 0 5h-7a2.5 2.5 0 0 1 0-5z" /></svg>
-      {site.name}
+      {labels.showcase}
     </a>
     <nav aria-label={labels.pageNav}>
+      <a class="tool me" href={links.work} {...away}><span>{first}<span class="wide"> {family}</span></span><span class="sr">{labels.newPage}</span></a>
       <a class="tool" href="#sheet" id="open-sheet">{labels.sheet}</a>
-      <button class="tool js-only" type="button" id="paper-toggle">{labels.darkPaper}</button>
+      <button class="tool js-only" type="button" data-print>{labels.print}</button>
+      <button class="tool js-only" type="button" id="paper-toggle"><span><span data-paper-word>{labels.dark}</span><span class="wide"> {labels.paper}</span></span></button>
     </nav>
   </header>
 
@@ -43,13 +47,14 @@ const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : star
       <div class="card">
         <h1 id="start-title" tabindex="-1">{start.title}</h1>
         <p class="tagline">{start.hello}</p>
-        <p class="summary">{start.wiaBefore} <a href={links.wia}>{start.wiaName}</a>{start.wiaAfter}</p>
-        <p class="summary">{start.how}</p>
+        <p class="summary">{start.wiaBefore} <a href={links.wia} {...away}>{start.wiaName}<span class="sr">{labels.newPage}</span></a>{start.wiaAfter}</p>
+        <p class="summary how">{start.how}</p>
         <ul class="links" role="list">
           {cels[0] && <li><a class="btn" href={`#${cels[0].slug}`}>{start.first}</a></li>}
           <li><a class:list={['btn', cels[0] && 'quiet']} href="#sheet">{all}</a></li>
         </ul>
-        <p class="print-only contact-line">{links.portfolio} &nbsp; {links.github} &nbsp; {links.email}</p>
+        <p class="print-only contact-line">{links.portfolio}<br />{links.github}<br />{links.email}</p>
+        <p class="print-only" data-printed={slides.printed}></p>
         <p class="small">{start.personal}</p>
       </div>
     </article>
@@ -67,10 +72,10 @@ const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : star
         <p class="summary">{end.text}</p>
         <p class="mail"><a href={`mailto:${links.email}`}>{links.email}</a></p>
         <ul class="links" role="list">
-          <li><a class="btn" href={links.portfolio}>{labels.portfolio}</a></li>
-          <li><a class="btn quiet" href={links.github}>{labels.github}</a></li>
+          <li><a class="btn" href={links.portfolio} {...away}>{labels.portfolio}<span class="sr">{labels.newPage}</span></a></li>
+          <li><a class="btn quiet" href={links.github} {...away}>{labels.github}<span class="sr">{labels.newPage}</span></a></li>
         </ul>
-        <p class="small">{start.personal} <a href={links.source}>{end.source}</a>, <a href="/licences.txt">{end.licences}</a>.</p>
+        <p class="small">{start.personal} <a href={links.source} {...away}>{end.source}<span class="sr">{labels.newPage}</span></a>, <a href="/licences.txt" {...away}>{end.licences}<span class="sr">{labels.newPage}</span></a>.</p>
       </div>
     </article>
   </main>

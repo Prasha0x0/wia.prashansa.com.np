@@ -1,6 +1,8 @@
 ---
 // The exposure sheet: the index of the deck, the overview (key O), the first printed page, and the plain version.
-import { card, columns, sheet, shortLinks } from '../data/copy.ts';
+import { card, columns, labels, sheet, shortLinks, slides } from '../data/copy.ts';
+import { away } from '../lib/away.ts';
+import { day } from '../lib/day.ts';
 import type { Cel } from '../lib/deck.ts';
 import BallMark from './BallMark.astro';
 interface Props { cels: Cel[]; last: number }
@@ -23,22 +25,23 @@ const two = (v: number) => String(v).padStart(2, '0');
             <th role="columnheader" scope="col">{columns.project}</th>
             <th role="columnheader" scope="col">{columns.fact}</th>
             <th role="columnheader" scope="col" class="action">{columns.action}</th>
-            <th role="columnheader" scope="col">{columns.links}</th>
+            <th role="columnheader" scope="col"><span class="screen-only">{columns.links}</span><span class="print-only">{slides.record}</span></th>
           </tr>
         </thead>
         <tbody role="rowgroup">
           {cels.map((cel) => (
             <tr role="row" data-row={cel.slug}>
               <td role="cell" class="number">{two(cel.rank)}</td>
-              <th role="rowheader" scope="row"><a href={`#${cel.slug}`}>{cel.title}</a></th>
+              <th role="rowheader" scope="row"><a href={`#${cel.slug}`}>{cel.title}</a><small class="name">{cel.name}</small></th>
               <td role="cell" class="fact"><b>{cel.facts[0]!.value}</b> <span>{cel.facts[0]!.label}</span><small>{card.sources} {[...new Set(cel.facts.map((fact) => fact.source))].join(', ')}</small></td>
               <td role="cell" class="action"><BallMark index={cel.rank} last={last} kind="row" /></td>
               <td role="cell" class="out">
                 <ul role="list">
                   {Object.entries(cel.links).map(([name, url]) => (
-                    <li><a href={url}>{shortLinks[name]}<span class="sr">: {cel.title}</span></a></li>
+                    <li><a href={url} {...away}>{shortLinks[name]}<span class="sr">: {cel.title}{labels.newPage}</span></a></li>
                   ))}
                 </ul>
+                <p class="print-only">{cel.links.site && <a href={cel.links.site} {...away}>{new URL(cel.links.site).host}</a>}{cel.stamp && <small>{cel.stamp.commit}, {day(cel.stamp.date)}</small>}</p>
               </td>
             </tr>
           ))}
@@ -52,7 +55,7 @@ const two = (v: number) => String(v).padStart(2, '0');
         ))}
       </p>
       <label class="letters"><input type="checkbox" id="letters" checked /> {sheet.letters}</label>
-      <button class="btn quiet" type="button" id="print">{sheet.print}</button>
+      <button class="btn quiet" type="button" data-print>{sheet.print}</button>
     </footer>
   </div>
 </dialog>
