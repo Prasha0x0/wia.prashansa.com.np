@@ -9,12 +9,12 @@
       "facts": [
         {
           "label": "Mean AI rating of the dress, newest model",
-          "value": "4.52 out of 5",
+          "value": "4.52 / 5",
           "source": "results/v3/README.md"
         },
         {
           "label": "Same rating, earlier model (LoRA v2)",
-          "value": "2.74 out of 5",
+          "value": "2.74 / 5",
           "source": "results/v3/README.md"
         },
         {
@@ -98,8 +98,8 @@
           "source": "results/metrics.json#lever/0/accuracy"
         },
         {
-          "label": "Shuffled test rows with training siblings",
-          "value": "14,690 / 14,724",
+          "label": "Shuffled test tweets with a rewording in training",
+          "value": "99.8%",
           "source": "results/metrics.json#lever/0"
         }
       ],
@@ -128,12 +128,12 @@
       "summary": "I compared words alone with words and citations across 20 model seeds on Cora’s public split. The brass finder follows paper 1790 as its prediction changes. In the atlas you can walk the same links, inspect the four models’ answers and measure the shortest route between papers.",
       "facts": [
         {
-          "label": "GCN mean test accuracy, public split",
+          "label": "Papers sorted into the right topic with citations",
           "value": "82.5%",
           "source": "results/experiment.json#/tables/public/GCN/mean"
         },
         {
-          "label": "Words-only mean test accuracy, public split",
+          "label": "Same test, words only",
           "value": "58.5%",
           "source": "results/experiment.json#/tables/public/MLP/mean"
         },
@@ -167,7 +167,7 @@
       "summary": "I traced the memory of four recurrent networks as they read Nepali. Follow the contours left by each word, see which labels clear their cutoffs, and try your own sentence privately. The evidence compares the saved checkpoints with two baselines on public masked text.",
       "facts": [
         {
-          "label": "Simple word-count model, macro F1 out of 1",
+          "label": "Word-count model, average score (macro F1)",
           "value": "0.700",
           "source": "results/study.json#baseline.metrics.Macro F1"
         },
@@ -206,12 +206,12 @@
       "summary": "I compared word search with multilingual retrieval on a collection of Nepal questions. Follow three matches across the landscape and see how a close match can still leave a question unanswered.",
       "facts": [
         {
-          "label": "Small E5 top result, held-out Nepali",
+          "label": "Nepali test questions with the right fact first",
           "value": "26 of 30",
           "source": "results/retrieval.json"
         },
         {
-          "label": "BM25 top result, same Nepali questions",
+          "label": "Same questions, plain word search (BM25)",
           "value": "0 of 30",
           "source": "results/retrieval.json"
         },
@@ -481,12 +481,12 @@
       "summary": "I compared how a text reader handles English and Nepali. On synthetic Nepali lines, selecting both languages increased word error. Try a picture and inspect the confidence behind each word, including the ones that came out wrong.",
       "facts": [
         {
-          "label": "Synthetic Nepali mean word error, Nepali only",
+          "label": "Words misread in computer-made Nepali lines",
           "value": "1.5%",
           "source": "results/summary.json"
         },
         {
-          "label": "Same lines, Nepali and English",
+          "label": "Same lines, reading Nepali and English together",
           "value": "5.0%",
           "source": "results/summary.json"
         },
