@@ -7,7 +7,7 @@
   :root, :root[data-paper] { color-scheme: light; --shadow: none; --edge: 11mm; }
   html, html.js, html.js body { height: auto; min-height: 0; overflow: visible; background: #fff; color: #22272a; font-size: 9pt; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .head, .bar, .skip, .leave, .peek, .js-only, #scene, #live, .screen-only, .loop-link, .how, .sheet-foot, .slide.last,
+  .head, .bar, .skip, .show-tools, .peek, .js-only, #scene, #live, .screen-only, .loop-link, .how, .sheet-foot, .slide.last,
   .slide.first .links, html.js main::before { display: none !important; }
   .print-only { display: block; }
 
@@ -61,6 +61,18 @@
   html.js .slide.first h1, .slide.first h1 { font-size: 33pt; }
   .slide.first .window { align-self: center; }
   .contact-line { padding-top: 2.6mm; border-top: .3mm solid var(--rule); font-size: 9pt; line-height: 1.6; }
+
+  /* The credits, only when the presenter turned them on. */
+  html.js[data-thanks] .credits {
+    position: relative; inset: auto; display: grid !important; box-sizing: border-box; width: 297mm; height: 166.6mm; padding: 10mm; overflow: hidden; break-after: auto; background: var(--paper); color: #22272a;
+  }
+  .credits-roll { animation: none; }
+  .credits h2 { color: #22272a; font-size: 40pt; }
+  .credits .tagline, .credits-name { color: #454f49; font-size: 11pt; }
+  .credits ul { gap: 8mm; margin: 7mm 0; }
+  .credits li { width: 66mm; color: #22272a; font-size: 9pt; }
+  .credits li span { padding: 6mm; box-shadow: 0 0 0 .3mm var(--rule); }
+  .credits-note { max-width: 220mm; color: #454f49; font-size: 7.6pt; }
 
   /* The exposure sheet. */
   html .sheet, html.js .sheet, html.js .sheet[open] { display: block; border: 0; color: #363d3e; }

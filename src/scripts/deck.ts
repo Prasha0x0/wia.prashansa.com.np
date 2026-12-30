@@ -1,5 +1,5 @@
 // The deck: which slide is open, and all ways to change it. The words change here, the cels change in the stage.
-import { card, draw, end, labels, start } from '../data/copy.ts';
+import { card, draw, end, labels, start, thanks } from '../data/copy.ts';
 import { STEP } from '../scene/stack.ts';
 import { WheelGate, axis, command, follow, release, wheelPixels, type Axis } from './input.ts';
 import { Loops } from './loops.ts';
@@ -122,7 +122,7 @@ $('next').addEventListener('click', () => go(index + 1));
 /* ---- The exposure sheet ---- */
 /** Pictures of slides that nobody opened are not loaded yet. Paper needs them. With time to wait, it gets the large ones. */
 async function allPictures(large: boolean): Promise<boolean> {
-  const images = [...document.querySelectorAll<HTMLImageElement>('.window img')];
+  const images = [...document.querySelectorAll<HTMLImageElement>(grateful ? '.window img, .credits img' : '.window img')];
   for (const image of images) {
     image.loading = 'eager';
     if (!large || !image.dataset.paper) continue;
@@ -179,9 +179,42 @@ function wake(): void {
   clearTimeout(sleep);
   sleep = window.setTimeout(() => delete root.dataset.awake, 2200);
 }
+/** The credits after the last slide. */
+const credits = $('credits'), sponsors = $<HTMLButtonElement>('thanks-toggle');
+let grateful = store.get('table-thanks') === 'on';
+function roll(on: boolean): void {
+  if (credits.hidden === !on) return;
+  credits.hidden = !on;
+  root.toggleAttribute('data-credits', on);
+  if (on) { loops.hold(); $('credits-title').focus({ preventScroll: true }); $('live').textContent = thanks.title; }
+  else { loops.show(index); heading(slides[index]!).focus({ preventScroll: true }); }
+}
+function sayThanks(): void {
+  root.toggleAttribute('data-thanks', grateful);
+  sponsors.setAttribute('aria-pressed', String(grateful));
+  sponsors.querySelector('[data-thanks-word]')!.textContent = grateful ? thanks.on : thanks.off;
+}
+function toggleThanks(): void {
+  grateful = !grateful;
+  store.set('table-thanks', grateful ? 'on' : 'off');
+  sayThanks();
+  $('live').textContent = `${thanks.toggle}: ${grateful ? thanks.on : thanks.off}`;
+  if (!grateful) roll(false);
+}
+sayThanks();
+sponsors.addEventListener('click', toggleThanks);
+
+/** One step on or back. In a presentation the credits stand behind the last slide. */
+function step(way: number): void {
+  if (!credits.hidden) { if (way < 0) roll(false); return; }
+  if (way > 0 && index === last && grateful && root.hasAttribute('data-present')) roll(true);
+  else go(index + way);
+}
+
 function present(on: boolean): void {
+  roll(false);
   root.toggleAttribute('data-present', on);
-  $('leave').hidden = !on;
+  $('show-tools').hidden = !on;
   if (on) { wake(); heading(slides[index]!).focus({ preventScroll: true }); } else $('present').focus();
   stage.measure();
 }
@@ -227,13 +260,14 @@ addEventListener('keydown', (event) => {
   event.preventDefault();
   if (event.repeat && todo !== 'next' && todo !== 'back') return;
   switch (todo) {
-    case 'next': go(index + 1); break;
-    case 'back': go(index - 1); break;
-    case 'first': go(0); break;
+    case 'next': step(1); break;
+    case 'back': step(-1); break;
+    case 'first': roll(false); go(0); break;
     case 'last': go(last); break;
     case 'sheet': openSheet(); break;
     case 'full': void toggleFull(); break;
     case 'present': present(!root.hasAttribute('data-present')); break;
+    case 'thanks': if (root.hasAttribute('data-present')) { wake(); toggleThanks(); } break;
   }
 });
 
@@ -247,7 +281,7 @@ addEventListener('wheel', (event) => {
   if (!delta) return;
   if (raw === event.deltaY && canScroll(Math.sign(delta), event.target as Element)) { gate.hold(event.timeStamp); return; }
   const way = gate.push(delta, event.timeStamp);
-  if (way) go(index + way);
+  if (way) step(way);
 }, { passive: true });
 
 let touch: { id: number; x: number; y: number; axis: Axis; lastX: number; lastT: number; speed: number } | null = null;
@@ -276,7 +310,11 @@ function lift(event: PointerEvent): void {
   touch = null;
   if (way !== 'x') return;
   const to = event.type === 'pointercancel' ? index : release(event.clientX - x, speed, innerWidth, index, last);
-  if (to === index) void stage.to(index); else go(to);
+  if (to === index) {
+    void stage.to(index);
+    // A pull at the end of the deck leads to the credits.
+    if (event.type === 'pointerup' && index === last && event.clientX - x < -60) step(1);
+  } else go(to);
 }
 main.addEventListener('pointerup', lift);
 main.addEventListener('pointercancel', lift);

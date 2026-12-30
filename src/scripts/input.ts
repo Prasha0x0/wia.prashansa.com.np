@@ -70,7 +70,7 @@ export function release(dx: number, speed: number, width: number, index: number,
   return Math.max(0, Math.min(last, index + (dx < 0 ? 1 : -1)));
 }
 
-export type Command = 'next' | 'back' | 'first' | 'last' | 'sheet' | 'full' | 'present';
+export type Command = 'next' | 'back' | 'first' | 'last' | 'sheet' | 'full' | 'present' | 'thanks';
 export interface Key { key: string; shift: boolean; other: boolean }
 
 /** @param letters false when the reader switched the letter keys off */
@@ -88,6 +88,7 @@ export function command({ key, shift, other }: Key, letters: boolean): Command |
     case 'o': return 'sheet';
     case 'f': return 'full';
     case 'p': return 'present';
+    case 's': return 'thanks';
   }
   return null;
 }

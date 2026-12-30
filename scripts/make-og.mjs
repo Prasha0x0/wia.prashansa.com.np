@@ -10,7 +10,7 @@ await withBrowser(process.argv.includes('--samples'), async (origin, browser) =>
   page.setDefaultTimeout(180_000);
   await openScene(page, origin);
   await page.addStyleTag({ content: `
-    .head, .bar, .leave, .opening-tools, #start .links, #start .small, #start .summary ~ .summary { display: none !important; }
+    .head, .bar, .show-tools, .opening-tools, #start .links, #start .small, #start .summary ~ .summary { display: none !important; }
     html.js .slide { --pic: 684px; inset: 0; padding: 0 82px 0 34px; column-gap: 28px; }
     html.js .slide .window { margin-top: 5%; margin-bottom: 15%; }
     html.js .slide .card { padding: 50px 30px 32px; }

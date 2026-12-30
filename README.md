@@ -11,6 +11,7 @@ I’ve laid out my machine learning projects as a deck of cels on an animator’
 - I gave each project a slide with a real picture or a short loop, three facts, its limits, and links to the site, the code and the paper.
 - I saved the last cel for you. Draw on it, take a new sheet, then flip through your drawings. You can save your film as a GIF. Your drawings stay in your browser.
 - Press `O` to see all the projects on one exposure sheet.
+- Press `P` to present. The switch “Sponsors” (`S`) puts the credits behind the last slide. It is off at first, and the page remembers the choice. The credits are then also the last printed slide.
 - Press Print to get a cover, the exposure sheet and one wide slide for each project. Each slide shows the final scene, four moments of the film, every address in full, and the commit of the project’s repo.
 - I drew a bouncing ball. Each slide has one drawing of it. You’ll see it in the opening, in the navigation and on the exposure sheet. Drag along the navigation to flip through the stack.
 - I kept the same words and pictures for phones, print, and browsers without scripts or WebGL.
@@ -21,6 +22,7 @@ I’ve laid out my machine learning projects as a deck of cels on an animator’
 | `Home` `End` | first and last slide |
 | `O` | exposure sheet |
 | `P` | present, without the controls |
+| `S` | in a presentation: sponsors at the end on or off |
 | `F` | full screen |
 
 Each slide has its own link, like `/#gcn-cora`.

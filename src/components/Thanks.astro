@@ -1,0 +1,20 @@
+---
+// The credits. A presentation shows them after the last slide when the presenter turned them on. Then they are also on paper.
+import eu from '../assets/thanks/eu.svg?url';
+import udaan from '../assets/thanks/udaan.png';
+import wia from '../assets/thanks/wia-nepal.png';
+import { links, site, thanks } from '../data/copy.ts';
+---
+<section class="credits js-only" id="credits" aria-labelledby="credits-title" hidden>
+  <div class="credits-roll">
+    <h2 id="credits-title" tabindex="-1">{thanks.title}</h2>
+    <p class="tagline">{thanks.text}</p>
+    <ul role="list">
+      <li><span><img src={eu} alt={thanks.names.eu} width="300" height="290" loading="lazy" /></span>{thanks.full.eu}</li>
+      <li><span><img src={udaan.src} alt={thanks.names.udaan} width={udaan.width} height={udaan.height} loading="lazy" /></span>{thanks.full.udaan}</li>
+      <li><span><img src={wia.src} alt="" width={wia.width} height={wia.height} loading="lazy" /></span>{thanks.full.wia}</li>
+    </ul>
+    <p class="credits-name">{site.name}<br />{new URL(site.url).host} · {links.email}</p>
+    <p class="credits-note">{thanks.note}</p>
+  </div>
+</section>

@@ -59,6 +59,7 @@ test('keys', () => {
   assert.equal(command(key('o'), true), 'sheet');
   assert.equal(command(key('F'), true), 'full');
   assert.equal(command(key('p'), true), 'present');
+  assert.equal(command(key('s'), true), 'thanks');
   assert.equal(command(key('o'), false), null, 'letter keys are off');
   assert.equal(command(key('ArrowLeft'), false), 'back');
   assert.equal(command(key('p', false, true), true), null, 'Ctrl+P prints');

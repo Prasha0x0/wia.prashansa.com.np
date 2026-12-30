@@ -114,6 +114,35 @@ async function deck(browser, origin) {
     await page.keyboard.press('f');
     await page.waitForFunction(() => !document.fullscreenElement);
   }));
+  await check('the credits: off at first, on by the switch, behind the last slide and on paper', () => visit(browser, origin, devices.desktop, async (page) => {
+    const credits = page.locator('#credits');
+    await pages(page, origin, '#end');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await credits.isVisible(), false, 'Not on the normal page');
+    await page.keyboard.press('p');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await credits.isVisible(), false, 'Off at first');
+    await page.keyboard.press('s');
+    assert.equal(await page.locator('#thanks-toggle').getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('ArrowRight');
+    await credits.waitFor();
+    assert.equal(await credits.locator('img').count(), 3);
+    await page.waitForFunction(() => [...document.querySelectorAll('#credits img')].every((image) => image.naturalWidth > 0));
+    // While they roll in, their colours are still faint.
+    await page.waitForFunction(() => document.querySelector('.credits-roll').getAnimations().every((one) => one.playState === 'finished'));
+    const { violations } = await new AxeBuilder({ page }).include('#credits').analyze();
+    assert.deepEqual(violations.map((item) => item.id), []);
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await credits.isVisible(), false);
+    assert.equal(await open(page), 'end');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Escape');
+    assert.equal(await credits.isVisible(), false, 'The end of the presentation closes them');
+    const pdf = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
+    assert.equal(pdf.getPageCount(), projects.length + 3);
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-thanks'), '', 'The choice stays');
+  }));
   await check('one turn of the wheel is one slide', () => visit(browser, origin, devices.desktop, async (page) => {
     await pages(page, origin);
     await page.mouse.move(1000, 300);

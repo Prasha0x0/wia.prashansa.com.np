@@ -3,8 +3,9 @@ import BallMark from '../components/BallMark.astro';
 import DrawSlide from '../components/DrawSlide.astro';
 import Sheet from '../components/Sheet.astro';
 import Slide from '../components/Slide.astro';
+import Thanks from '../components/Thanks.astro';
 import Window from '../components/Window.astro';
-import { draw, end, labels, links, site, slides, start } from '../data/copy.ts';
+import { draw, end, labels, links, site, slides, start, thanks } from '../data/copy.ts';
 import Base from '../layouts/Base.astro';
 import { away } from '../lib/away.ts';
 import { cels as load, last } from '../lib/deck.ts';
@@ -78,6 +79,8 @@ const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : star
         <p class="small">{start.personal} <a href={links.source} {...away}>{end.source}<span class="sr">{labels.newPage}</span></a>, <a href="/licences.txt" {...away}>{end.licences}<span class="sr">{labels.newPage}</span></a>.</p>
       </div>
     </article>
+
+    <Thanks />
   </main>
 
   <nav class="bar js-only" id="bar" aria-label={labels.slideNav}>
@@ -95,7 +98,10 @@ const all = cels.length > 1 ? start.all.replace('#', String(cels.length)) : star
     </div>
     <button class="tool step" type="button" id="next">{labels.next} <span aria-hidden="true">→</span></button>
   </nav>
-  <button class="tool leave" type="button" id="leave" hidden>{labels.leave}</button>
+  <div class="show-tools" id="show-tools" hidden>
+    <button class="tool" type="button" id="thanks-toggle" aria-pressed="false"><span>{thanks.toggle}: <span data-thanks-word>{thanks.off}</span></span></button>
+    <button class="tool" type="button" id="leave">{labels.leave}</button>
+  </div>
   <p class="sr" id="live" aria-live="polite"></p>
 
   <script>

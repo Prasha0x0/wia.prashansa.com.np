@@ -129,8 +129,23 @@ html.js .opening-tools { bottom: -25.5%; right: 0; display: flex; gap: var(--s-2
 .timing a:hover ellipse { fill: rgb(255 230 181 / .4); }
 .place { display: none; }
 .bar-tools { display: flex; gap: var(--s-2); }
-.leave { position: fixed; z-index: 40; right: 14px; bottom: 14px; opacity: 0; transition: opacity .3s; }
-html[data-awake] .leave, .leave:focus-visible { opacity: 1; }
+.show-tools { position: fixed; z-index: 40; right: 14px; bottom: 14px; display: flex; gap: var(--s-2); opacity: 0; transition: opacity .3s; }
+html[data-awake] .show-tools, .show-tools:has(:focus-visible) { opacity: 1; }
+#thanks-toggle[aria-pressed='true'] { border-color: var(--lamp); color: var(--lamp); }
+
+/* The credits, like at the end of a film. Each logo stands on white, because its owner shows it like that. */
+.credits { position: fixed; z-index: 38; inset: 0; display: grid; place-items: center; padding: var(--gutter) var(--gutter) 72px; overflow: auto; background: radial-gradient(110% 80% at 50% 0, #3a2917, var(--room) 64%); color: var(--room-ink); text-align: center; }
+.credits-roll { max-width: 72rem; animation: credits-roll 1.4s var(--ease); }
+.credits h2 { color: var(--room-ink); font-size: clamp(2.8rem, 1.6rem + 5vw, 6rem); line-height: 1; }
+.credits h2:focus-visible { outline: none; }
+.credits .tagline { margin-top: var(--s-4); color: var(--room-muted); }
+.credits ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 2vw, 28px); margin: clamp(20px, 4.5svh, 48px) 0; }
+.credits li { width: clamp(150px, 23vw, 320px); color: var(--room-ink); font-size: var(--small); line-height: 1.35; text-wrap: balance; }
+.credits li span { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 12px; padding: clamp(14px, 2vw, 28px); background: #fff; border-radius: 3px; box-shadow: 0 18px 50px rgb(255 150 50 / .16), 0 0 0 1px rgb(255 230 181 / .5); }
+.credits li img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.credits-note { max-width: 62rem; margin: var(--s-4) auto 0; color: var(--room-muted); font-size: var(--micro); line-height: 1.45; }
+.credits-name { color: var(--room-muted); font-size: var(--small); line-height: 1.6; }
+@keyframes credits-roll { from { transform: translateY(42svh); opacity: 0; } }
 
 @media screen and (max-width: 1199px) and (min-width: 900px) {
   .bar-tools { display: none; }

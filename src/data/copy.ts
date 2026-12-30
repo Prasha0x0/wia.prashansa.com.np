@@ -81,6 +81,7 @@ export const sheet = {
     { keys: ['←', '→', 'Space'], action: 'move' },
     { keys: ['O'], action: 'sheet' },
     { keys: ['P'], action: 'present' },
+    { keys: ['S'], action: 'sponsors at the end' },
     { keys: ['F'], action: 'full screen' },
     { keys: ['Esc'], action: 'close' },
   ],
@@ -126,6 +127,22 @@ export const labels = {
   playOpening: ['Play', ' the opening', ' again'],
   portfolio: 'My portfolio',
   github: 'GitHub',
+};
+
+/** The credits after the last slide. They are off until the presenter turns them on. */
+export const thanks = {
+  title: 'Thank you',
+  text: 'I’m grateful for the support of',
+  // What the logos say. The name under the logo of WIA Nepal already says it.
+  names: { eu: 'Funded by the European Union', udaan: 'UDAAN' },
+  // The full names, as the EU Delegation to Nepal and the partners of the project write them.
+  full: { eu: 'European Union', udaan: 'Unleashing Digital Acceleration and Ambition of Nepali Youth', wia: 'WIA Nepal' },
+  // The sentence that the EU asks for beside its emblem.
+  note: 'Views and opinions expressed are however those of the author only and do not necessarily reflect those of the European Union. Neither the European Union nor the granting authority can be held responsible for them.',
+  // The words of the switch, with its state.
+  toggle: 'Sponsors',
+  on: 'on',
+  off: 'off',
 };
 
 /** Words that only the printed slides show. # is the date. */
