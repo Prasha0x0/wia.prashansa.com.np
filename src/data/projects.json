@@ -216,7 +216,7 @@
           "source": "results/retrieval.json"
         },
         {
-          "label": "Answers corrected",
+          "label": "Facts corrected in the collection",
           "value": "84 of 200",
           "source": "results/facts_audit.json"
         }
